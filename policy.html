@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How does the policy choose a host? | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<title>Graph Transformer and Masked PPO | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html">Zhou Lingxiao</a><nav aria-label="Report navigation"><a href="index.html#contents">Contents</a><a href="references.html">References</a><a href="appendices.html">Appendices</a><a href="resources.html">Resources</a></nav></header>
-<main><span id="s4.1"></span><span id="s4.1.1"></span><span id="s4.1.2"></span><span id="s4.1.3"></span><span id="s4.2"></span><span id="s4.2.1"></span><span id="s4.2.2"></span><span id="s4.2.3"></span><span id="s4.3"></span><span id="s4.4"></span><span id="s4.4.1"></span><span id="s4.4.2"></span><span id="s4.4.3"></span><section id="method"><div class="label">04 &nbsp; / &nbsp; Method</div><h1>How does the policy choose a host?</h1><p>A graph transformer learns which hosts to prefer. A separate action mask enforces the two hard constraints at every step.</p>
+<main><span id="s4.1"></span><span id="s4.1.1"></span><span id="s4.1.2"></span><span id="s4.1.3"></span><span id="s4.2"></span><span id="s4.2.1"></span><span id="s4.2.2"></span><span id="s4.2.3"></span><span id="s4.3"></span><span id="s4.4"></span><span id="s4.4.1"></span><span id="s4.4.2"></span><span id="s4.4.3"></span><section id="method"><div class="label">04 &nbsp; / &nbsp; Method</div><h1>Graph Transformer and Masked PPO</h1><p>A graph transformer learns which hosts to prefer. A separate action mask enforces the two hard constraints at every step.</p>
 <ol class="steps"><li><b>Read the current placement</b>Start with the largest remaining service. The transformer uses demands, free capacity, conflicts, current assignments and Manhattan distances to score the hosts.</li>
 <li><b>Remove invalid choices</b>Mask any host with too little space or a privacy conflict. Even a high score cannot override the mask.</li>
 <li><b>Place the service or stop</b>Choose the highest-scoring eligible host and update its free capacity. If no host remains, return EXIT and leave the request incomplete.</li></ol>
-<h3>How the policy learns</h3>
+<h3>Policy training</h3>
 <p>Proximal policy optimization (PPO) trains the model. The actor scores hosts, and the critic estimates the expected reward. Training rewards complete assignments according to the chosen objective. Evaluation uses a single pass without retries.</p>
 <a class="textlink" href="resources.html">Watch the 25-second placement example →</a><small class="source">Thesis chapter 4 · pp. 20–28</small></section><div class="more"><a href="index.html#method">Read in the full report →</a><a href="experiments.html">Next · Results →</a></div></main>
 <footer>Pusan National University · February 2027<a href="index.html#contents">Report contents ↑</a></footer></body></html>
