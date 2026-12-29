@@ -4,26 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy-Preserving Edge Service Placement | Zhou Lingxiao</title>
+    <title>Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement | Zhou Lingxiao</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <main>
-        <paper>
-            <h1 class="paper-title">Optimization-guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement</h1>
+        <article>
+            <h1 class="paper-title">Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement</h1>
             <paper-abstract>
-                Secure edge service placement aims to assign multiple services to a limited number of Edge Computing Units (ECUs) while satisfying capacity and privacy-conflict constraints and improving the average resource utilization of activated ECUs. In this paper, we formulate the secure service placement problem as a constrained optimization problem and further extend it into a reinforcement learning (RL)-based framework to reduce computational complexity. To effectively enforce hard constraints in the RL environment, action masking is introduced. Under a unified custom environment and a common reward function, several constraint-aware mechanisms are compared, including an unconstrained baseline, Lagrangian-based soft constraints, action masking, and heuristic-based action repair, in combination with PPO, DQN, and DDQN. Experimental results show that the soft-constraint approach cannot reliably prevent constraint violations, whereas action masking and action repair significantly improve the probability of obtaining feasible placements. In particular, the action-masking-based RL method satisfies both capacity and privacy constraints while achieving approximately 10 times faster inference than the optimization-based method, at the cost of a certain optimality gap in resource utilization. These results demonstrate that action-masking-based reinforcement learning can provide a practical trade-off between constraint satisfaction and fast decision-making for secure edge service placement.
+                <p>Edge computing runs application services close to end users, shortening access paths. Edge nodes have limited capacity, however, and placing services on the same node can expose them to information leakage. Edge service placement must therefore balance resource use and access latency while protecting service privacy.</p>
+                <p>This thesis studies three objectives under two hard constraints: each edge computing unit (ECU) must stay within its capacity, and service pairs with privacy conflicts must be placed on separate ECUs. The objectives are to maximize the average resource utilization (AR) of active ECUs, minimize the mean one-way propagation latency, and maximize a weighted sum of utilization and proximity. Integer programming provides reference solutions, and the AR and weighted-sum problems are strongly NP-hard when the ECU count is part of the input.</p>
+                <p>To reduce placement time, we model sequential placement as a Markov decision process and train a graph transformer policy using proximal policy optimization (PPO). An action mask blocks placements that would violate either constraint while preserving every feasible complete placement under a fixed service order.</p>
+                <p>Across three synthetic scenarios with 5,000 test instances each, masked PPO achieved mean relative gaps to the integer programming references of 4.11%, 1.55%, and 1.94% for AR, latency, and the weighted sum on feasible completions. In the weighted-sum task, 99.44% of 15,000 attempts completed without a violation, and the remaining 84 ended early. The mean placement time was 12.5 ms for masked PPO and 322 ms for integer programming in the timing experiment. The results show that masked PPO can quickly produce placements close to the integer programming references while respecting both constraints, although early exits require a fallback.</p>
             </paper-abstract>
-            <paper-keywords>Privacy-preserving service placement, safe reinforcement learning, reinforcement learning, integer linear programming, action masking, constrained optimization.
-            </paper-keywords>
-        </paper>
+            <paper-keywords>Edge service placement, privacy conflicts, safe reinforcement learning, action masking, proximal policy optimization, graph transformer, integer programming.</paper-keywords>
+        </article>
     </main>
     <footer>
         <name>조우 링샤오 / Zhou Lingxiao</name>
-        <candicate>석사과정 / Master</candicate>
-        <major>정보컴퓨터공학 / Information Computer Science</major>
-        <lab>연결 지능 시스텡 렙 / CIS (Connection Intelligence System) Lab</lab>
+        <span>Master of Science thesis · <time datetime="2027-02">February 2027</time></span>
+        <span>Approved by the committee on <time datetime="2026-12-21">December 21, 2026</time></span>
+        <span><span lang="ko">정보융합공학과</span> / Department of Information Convergence Engineering</span>
+        <span><span lang="ko">부산대학교 대학원</span> / The Graduate School, Pusan National University</span>
+        <span>CIS Lab · Advisor Kim Taewoon</span>
         <a href="mailto:zlx202488581@pusan.ac.kr">zlx202488581@pusan.ac.kr</a>
     </footer>
 </body>
