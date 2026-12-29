@@ -1,4 +1,0 @@
-scenario,ecus,services,attempts,feasible_pct,early_exits,mean_gap_pct
-LT,10,15,5000,98.34,83,3.09
-EQ,10,10,5000,99.98,1,1.29
-GT,15,10,5000,100.00,0,1.44
