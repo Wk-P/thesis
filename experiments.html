@@ -1,155 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Experimental Results and Analysis | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="index.html">Pusan National University</a><a href="index.html#contents">Contents</a><a href="resources.html">Resources</a></header>
-
-<details class="menu"><summary>Thesis contents</summary>
-<nav aria-label="Thesis contents"><a class="home" href="index.html#contents">Contents</a>
-<div class="branch">
-<a class="level0" href="motivation.html"><span>1</span><span>Introduction</span><small>1</small></a>
-<details><summary aria-label="Sections in chapter 1"></summary><div class="sub">
-<a class="level1" href="motivation.html#s1.1"><span>1.1</span><span>Edge Computing, Service Placement and Privacy</span><small>1</small></a>
-<a class="level1" href="motivation.html#s1.2"><span>1.2</span><span>Research Problem and Contributions</span><small>2</small></a>
-<a class="level1" href="motivation.html#s1.3"><span>1.3</span><span>Thesis Organization</span><small>4</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="background.html"><span>2</span><span>Background and Related Work</span><small>5</small></a>
-<details><summary aria-label="Sections in chapter 2"></summary><div class="sub">
-<a class="level1" href="background.html#s2.1"><span>2.1</span><span>Privacy-Preserving Service Placement</span><small>5</small></a>
-<a class="level1" href="background.html#s2.2"><span>2.2</span><span>Placement Objectives</span><small>6</small></a>
-<a class="level2" href="background.html#s2.2.1"><span>2.2.1</span><span>Average Resource Utilization (AR)</span><small>6</small></a>
-<a class="level2" href="background.html#s2.2.2"><span>2.2.2</span><span>Propagation Latency</span><small>6</small></a>
-<a class="level2" href="background.html#s2.2.3"><span>2.2.3</span><span>Weighted-Sum Objective</span><small>7</small></a>
-<a class="level1" href="background.html#s2.3"><span>2.3</span><span>Reinforcement Learning for Service Placement</span><small>8</small></a>
-<a class="level1" href="background.html#s2.4"><span>2.4</span><span>Handling Hard Constraints in Reinforcement Learning</span><small>9</small></a>
-<a class="level1" href="background.html#s2.5"><span>2.5</span><span>Comparison of Related Work</span><small>10</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="model.html"><span>3</span><span>System Model and Problem Formulation</span><small>12</small></a>
-<details><summary aria-label="Sections in chapter 3"></summary><div class="sub">
-<a class="level1" href="model.html#s3.1"><span>3.1</span><span>System Model and Constraints</span><small>12</small></a>
-<a class="level1" href="model.html#s3.2"><span>3.2</span><span>Average Resource Utilization (AR)</span><small>14</small></a>
-<a class="level1" href="model.html#s3.3"><span>3.3</span><span>Propagation Latency</span><small>15</small></a>
-<a class="level1" href="model.html#s3.4"><span>3.4</span><span>Weighted-Sum Objective</span><small>16</small></a>
-<a class="level1" href="model.html#s3.5"><span>3.5</span><span>Integer Linear Programming</span><small>17</small></a>
-<a class="level1" href="model.html#s3.6"><span>3.6</span><span>Computational Complexity</span><small>18</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="policy.html"><span>4</span><span>Proposed Safe Reinforcement Learning Framework</span><small>20</small></a>
-<details><summary aria-label="Sections in chapter 4"></summary><div class="sub">
-<a class="level1" href="policy.html#s4.1"><span>4.1</span><span>Markov Decision Process Formulation</span><small>20</small></a>
-<a class="level2" href="policy.html#s4.1.1"><span>4.1.1</span><span>State Space</span><small>20</small></a>
-<a class="level2" href="policy.html#s4.1.2"><span>4.1.2</span><span>Action Space and Transition Probability</span><small>21</small></a>
-<a class="level2" href="policy.html#s4.1.3"><span>4.1.3</span><span>Feasible Assignments</span><small>22</small></a>
-<a class="level1" href="policy.html#s4.2"><span>4.2</span><span>Reward Functions</span><small>23</small></a>
-<a class="level2" href="policy.html#s4.2.1"><span>4.2.1</span><span>Average Resource Utilization (AR)</span><small>23</small></a>
-<a class="level2" href="policy.html#s4.2.2"><span>4.2.2</span><span>Propagation Latency</span><small>23</small></a>
-<a class="level2" href="policy.html#s4.2.3"><span>4.2.3</span><span>Weighted-Sum Objective</span><small>23</small></a>
-<a class="level1" href="policy.html#s4.3"><span>4.3</span><span>Graph Transformer Policy</span><small>24</small></a>
-<a class="level1" href="policy.html#s4.4"><span>4.4</span><span>Constraint-Handling Methods</span><small>25</small></a>
-<a class="level2" href="policy.html#s4.4.1"><span>4.4.1</span><span>Unconstrained and Lagrangian Methods</span><small>25</small></a>
-<a class="level2" href="policy.html#s4.4.2"><span>4.4.2</span><span>Action Repair</span><small>26</small></a>
-<a class="level2" href="policy.html#s4.4.3"><span>4.4.3</span><span>Action Masking</span><small>26</small></a></div></details></div>
-<div class="branch">
-<a class="level0" aria-current="page" href="experiments.html"><span>5</span><span>Experimental Results and Analysis</span><small>29</small></a>
-<details open><summary aria-label="Sections in chapter 5"></summary><div class="sub">
-<a class="level1" href="experiments.html#s5.1"><span>5.1</span><span>Experimental Setup</span><small>29</small></a>
-<a class="level1" href="experiments.html#s5.2"><span>5.2</span><span>Constraint Handling within PPO</span><small>30</small></a>
-<a class="level1" href="experiments.html#s5.3"><span>5.3</span><span>Completion and Early Exit by Scenario</span><small>37</small></a>
-<a class="level1" href="experiments.html#s5.4"><span>5.4</span><span>Paired Comparison of PPO-M with Placement Baselines</span><small>38</small></a>
-<a class="level1" href="experiments.html#s5.5"><span>5.5</span><span>Discussion and Limitations</span><small>41</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="conclusion.html"><span>6</span><span>Conclusion and Future Work</span><small>42</small></a>
-<details><summary aria-label="Sections in chapter 6"></summary><div class="sub">
-<a class="level1" href="conclusion.html#s6.1"><span>6.1</span><span>Average Resource Utilization (AR)</span><small>42</small></a>
-<a class="level1" href="conclusion.html#s6.2"><span>6.2</span><span>Propagation Latency</span><small>42</small></a>
-<a class="level1" href="conclusion.html#s6.3"><span>6.3</span><span>Weighted-Sum Objective</span><small>42</small></a>
-<a class="level1" href="conclusion.html#s6.4"><span>6.4</span><span>Future Work</span><small>43</small></a></div></details></div>
-<a class="level0" href="references.html"><span></span><span>References</span><small>44</small></a>
-<a class="level0" href="appendices.html#A"><span>Appendix A</span><span>Experimental Configuration</span><small>47</small></a>
-<a class="level0" href="appendices.html#B"><span>Appendix B</span><span>Sensitivity Analysis of the Weighted-Sum Objective</span><small>48</small></a><a class="extra" href="resources.html">Supplementary resources ↗</a></nav></details><div class="layout"><aside>
-<nav aria-label="Thesis contents"><a class="home" href="index.html#contents">Contents</a>
-<div class="branch">
-<a class="level0" href="motivation.html"><span>1</span><span>Introduction</span><small>1</small></a>
-<details><summary aria-label="Sections in chapter 1"></summary><div class="sub">
-<a class="level1" href="motivation.html#s1.1"><span>1.1</span><span>Edge Computing, Service Placement and Privacy</span><small>1</small></a>
-<a class="level1" href="motivation.html#s1.2"><span>1.2</span><span>Research Problem and Contributions</span><small>2</small></a>
-<a class="level1" href="motivation.html#s1.3"><span>1.3</span><span>Thesis Organization</span><small>4</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="background.html"><span>2</span><span>Background and Related Work</span><small>5</small></a>
-<details><summary aria-label="Sections in chapter 2"></summary><div class="sub">
-<a class="level1" href="background.html#s2.1"><span>2.1</span><span>Privacy-Preserving Service Placement</span><small>5</small></a>
-<a class="level1" href="background.html#s2.2"><span>2.2</span><span>Placement Objectives</span><small>6</small></a>
-<a class="level2" href="background.html#s2.2.1"><span>2.2.1</span><span>Average Resource Utilization (AR)</span><small>6</small></a>
-<a class="level2" href="background.html#s2.2.2"><span>2.2.2</span><span>Propagation Latency</span><small>6</small></a>
-<a class="level2" href="background.html#s2.2.3"><span>2.2.3</span><span>Weighted-Sum Objective</span><small>7</small></a>
-<a class="level1" href="background.html#s2.3"><span>2.3</span><span>Reinforcement Learning for Service Placement</span><small>8</small></a>
-<a class="level1" href="background.html#s2.4"><span>2.4</span><span>Handling Hard Constraints in Reinforcement Learning</span><small>9</small></a>
-<a class="level1" href="background.html#s2.5"><span>2.5</span><span>Comparison of Related Work</span><small>10</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="model.html"><span>3</span><span>System Model and Problem Formulation</span><small>12</small></a>
-<details><summary aria-label="Sections in chapter 3"></summary><div class="sub">
-<a class="level1" href="model.html#s3.1"><span>3.1</span><span>System Model and Constraints</span><small>12</small></a>
-<a class="level1" href="model.html#s3.2"><span>3.2</span><span>Average Resource Utilization (AR)</span><small>14</small></a>
-<a class="level1" href="model.html#s3.3"><span>3.3</span><span>Propagation Latency</span><small>15</small></a>
-<a class="level1" href="model.html#s3.4"><span>3.4</span><span>Weighted-Sum Objective</span><small>16</small></a>
-<a class="level1" href="model.html#s3.5"><span>3.5</span><span>Integer Linear Programming</span><small>17</small></a>
-<a class="level1" href="model.html#s3.6"><span>3.6</span><span>Computational Complexity</span><small>18</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="policy.html"><span>4</span><span>Proposed Safe Reinforcement Learning Framework</span><small>20</small></a>
-<details><summary aria-label="Sections in chapter 4"></summary><div class="sub">
-<a class="level1" href="policy.html#s4.1"><span>4.1</span><span>Markov Decision Process Formulation</span><small>20</small></a>
-<a class="level2" href="policy.html#s4.1.1"><span>4.1.1</span><span>State Space</span><small>20</small></a>
-<a class="level2" href="policy.html#s4.1.2"><span>4.1.2</span><span>Action Space and Transition Probability</span><small>21</small></a>
-<a class="level2" href="policy.html#s4.1.3"><span>4.1.3</span><span>Feasible Assignments</span><small>22</small></a>
-<a class="level1" href="policy.html#s4.2"><span>4.2</span><span>Reward Functions</span><small>23</small></a>
-<a class="level2" href="policy.html#s4.2.1"><span>4.2.1</span><span>Average Resource Utilization (AR)</span><small>23</small></a>
-<a class="level2" href="policy.html#s4.2.2"><span>4.2.2</span><span>Propagation Latency</span><small>23</small></a>
-<a class="level2" href="policy.html#s4.2.3"><span>4.2.3</span><span>Weighted-Sum Objective</span><small>23</small></a>
-<a class="level1" href="policy.html#s4.3"><span>4.3</span><span>Graph Transformer Policy</span><small>24</small></a>
-<a class="level1" href="policy.html#s4.4"><span>4.4</span><span>Constraint-Handling Methods</span><small>25</small></a>
-<a class="level2" href="policy.html#s4.4.1"><span>4.4.1</span><span>Unconstrained and Lagrangian Methods</span><small>25</small></a>
-<a class="level2" href="policy.html#s4.4.2"><span>4.4.2</span><span>Action Repair</span><small>26</small></a>
-<a class="level2" href="policy.html#s4.4.3"><span>4.4.3</span><span>Action Masking</span><small>26</small></a></div></details></div>
-<div class="branch">
-<a class="level0" aria-current="page" href="experiments.html"><span>5</span><span>Experimental Results and Analysis</span><small>29</small></a>
-<details open><summary aria-label="Sections in chapter 5"></summary><div class="sub">
-<a class="level1" href="experiments.html#s5.1"><span>5.1</span><span>Experimental Setup</span><small>29</small></a>
-<a class="level1" href="experiments.html#s5.2"><span>5.2</span><span>Constraint Handling within PPO</span><small>30</small></a>
-<a class="level1" href="experiments.html#s5.3"><span>5.3</span><span>Completion and Early Exit by Scenario</span><small>37</small></a>
-<a class="level1" href="experiments.html#s5.4"><span>5.4</span><span>Paired Comparison of PPO-M with Placement Baselines</span><small>38</small></a>
-<a class="level1" href="experiments.html#s5.5"><span>5.5</span><span>Discussion and Limitations</span><small>41</small></a></div></details></div>
-<div class="branch">
-<a class="level0" href="conclusion.html"><span>6</span><span>Conclusion and Future Work</span><small>42</small></a>
-<details><summary aria-label="Sections in chapter 6"></summary><div class="sub">
-<a class="level1" href="conclusion.html#s6.1"><span>6.1</span><span>Average Resource Utilization (AR)</span><small>42</small></a>
-<a class="level1" href="conclusion.html#s6.2"><span>6.2</span><span>Propagation Latency</span><small>42</small></a>
-<a class="level1" href="conclusion.html#s6.3"><span>6.3</span><span>Weighted-Sum Objective</span><small>42</small></a>
-<a class="level1" href="conclusion.html#s6.4"><span>6.4</span><span>Future Work</span><small>43</small></a></div></details></div>
-<a class="level0" href="references.html"><span></span><span>References</span><small>44</small></a>
-<a class="level0" href="appendices.html#A"><span>Appendix A</span><span>Experimental Configuration</span><small>47</small></a>
-<a class="level0" href="appendices.html#B"><span>Appendix B</span><span>Sensitivity Analysis of the Weighted-Sum Objective</span><small>48</small></a><a class="extra" href="resources.html">Supplementary resources ↗</a></nav></aside>
-<main>
-<div class="label">Chapter 5 &nbsp; · &nbsp; pp. 29–41</div><h1>Experimental Results and Analysis</h1>
-
-<h2 id="s5.1"><span>5.1</span> Experimental Setup</h2><p>Each scenario used 50,000 synthetic training instances and 5,000 test instances with known feasible solutions. Ten client regions and the hosts occupied a 20 km × 20 km square. Each policy trained for 20 million steps and made one greedy pass per test case.</p>
-<h2 id="s5.2"><span>5.2</span> Constraint Handling within PPO</h2><figure><figcaption>Privacy and capacity violations by method</figcaption><div class="plots">
-<img src="plates/42-479.png" alt="Privacy violation rates for masking, unconstrained PPO, Lagrangian and repair were 0, 0.47, 0.41 and 0.40 percent.">
-<img src="plates/44-90.png" alt="Capacity violation rates were 0, 0.11, 4.37 and 0.11 percent."></div>
-<small>Thesis Fig. 5.2(a, d) · Utilization objective. M = masking, U = unconstrained, L = Lagrangian, R = repair.</small></figure>
-<p>Only masked PPO (PPO-M) recorded zero violations across all three objectives. Masking protects each decision, but an earlier choice can still leave a later service without a host.</p>
-
-<h2 id="s5.3"><span>5.3</span> Completion and Early Exit by Scenario</h2><p class="lead">Masked PPO completed 99.44% of weighted-sum attempts. Of the 84 early exits, 83 occurred in the scenario with 15 services and 10 hosts.</p>
-
-
-<table><caption>Weighted sum · Thesis Table 5.2</caption><thead><tr><th>Hosts / services</th><th>Feasible</th><th>Exits</th><th>Mean gap</th></tr></thead><tbody>
+<title>How fast and reliable is it? | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html">Zhou Lingxiao</a><nav aria-label="Report navigation"><a href="index.html#contents">Contents</a><a href="references.html">References</a><a href="appendices.html">Appendices</a><a href="resources.html">Resources</a></nav></header>
+<main><span id="s5.1"></span><section id="results"><div class="label">05 &nbsp; / &nbsp; Results</div><h1>How fast and reliable is it?</h1><p>Masked PPO completed <b>14,916 of 15,000</b> weighted-sum attempts without a violation. In a separate timing test, the integer solver took about <b>26 times as long</b> per placement.</p>
+<h3 id="s5.5">Decision time</h3><div class="row"><span>Masked PPO</span><div class="track"><i style="width:3.882%"></i></div><b>12.5 ms</b></div>
+<div class="row"><span>ILP reference</span><div class="track"><i style="width:100%"></i></div><b>322 ms</b></div>
+<small>Weighted sum · One CPU thread · First 200 cases per scenario. Timing excludes training and model loading.</small>
+<h3 id="s5.3">Where the policy stopped</h3>
+<p>All test cases had feasible solutions. Of the 84 early exits, 83 occurred when 15 services shared 10 hosts. An early choice could leave a later service without a legal host.</p><table><caption>Weighted sum · Thesis Table 5.2</caption><thead><tr><th>Hosts / services</th><th>Feasible</th><th>Exits</th><th>Mean gap</th></tr></thead><tbody>
 <tr><td>10 / 15</td><td>98.34%</td><td>83</td><td>3.09%</td></tr>
 <tr><td>10 / 10</td><td>99.98%</td><td>1</td><td>1.29%</td></tr>
 <tr><td>15 / 10</td><td>100.00%</td><td>0</td><td>1.44%</td></tr></tbody></table>
-
-<h2 id="s5.4"><span>5.4</span> Paired Comparison of PPO-M with Placement Baselines</h2><p>Across three objectives and four baselines, masked PPO had the smaller mean relative gap in 11 of 12 paired comparisons. Each pair includes only cases both methods completed.</p><figure class="paired"><img src="plates/48-338.png" alt="Figure 5.3(c). On shared completions, masked PPO had a smaller weighted-sum gap than three of four baselines."><div><figcaption>Weighted sum · Matched cases</figcaption><p>On the 14,588 cases shared with TSP-D, masked PPO had a 1.95% gap versus 1.86% for TSP-D. Across all attempts, TSP-D completed 97.29%.</p></div></figure>
-
-<h2 id="s5.5"><span>5.5</span> Discussion and Limitations</h2><div class="row"><span>Masked PPO</span><div class="track"><i style="width:3.882%"></i></div><b>12.5 ms</b></div>
-<div class="row"><span>ILP reference</span><div class="track"><i style="width:100%"></i></div><b>322 ms</b></div>
-<small>Weighted sum · One CPU thread · First 200 cases per scenario. Timing excludes training and model loading.</small>
-<p>The tests used small static workloads and one training seed per configuration. A time-limited integer solution could serve as the reference even when optimality remained unproven.</p>
-<div class="pager"><a href="policy.html">← Proposed Safe Reinforcement Learning Framework</a><a href="conclusion.html">Conclusion and Future Work →</a></div>
-</main></div>
-<footer>Zhou Lingxiao · February 2027<a href="index.html#contents">Contents ↑</a></footer></body></html>
+<h3 id="s5.4">How close were the completed placements?</h3>
+<p>The mean gaps to the ILP reference were <b>4.11%</b> for utilization, <b>1.55%</b> for latency and <b>1.94%</b> for the weighted score. Each scenario contributed equally. The chart below compares only cases both methods completed, so the sample changes with each baseline.</p><figure class="paired"><img src="plates/48-338.png" alt="Figure 5.3(c). On shared completions, masked PPO had a smaller weighted-sum gap than three of four baselines."><div><figcaption>Weighted sum · Matched cases</figcaption><p>On the 14,588 cases shared with TSP-D, masked PPO had a 1.95% gap versus 1.86% for TSP-D. Across all attempts, TSP-D completed 97.29%.</p></div></figure>
+<details><summary id="s5.2">Constraint violations across four PPO variants</summary><p>Only masking recorded zero privacy and capacity violations across all three objectives. The two charts show the utilization task.</p><figure><figcaption>Privacy and capacity violations by method</figcaption><div class="plots">
+<img src="plates/42-479.png" alt="Privacy violation rates for masking, unconstrained PPO, Lagrangian and repair were 0, 0.47, 0.41 and 0.40 percent.">
+<img src="plates/44-90.png" alt="Capacity violation rates were 0, 0.11, 4.37 and 0.11 percent."></div>
+<small>Thesis Fig. 5.2(a, d) · Utilization objective. M = masking, U = unconstrained, L = Lagrangian, R = repair.</small></figure></details>
+<details><summary>Test design and scope</summary><p>Each scenario used 50,000 synthetic training instances and 5,000 feasible test instances. Each policy trained for 20 million steps. These small, static workloads used one training seed per configuration. A time-limited ILP solution may differ from the true optimum.</p><a href="appendices.html">Experimental configuration and weight sensitivity →</a></details><small class="source">Thesis chapter 5 · pp. 29–41</small></section><div class="more"><a href="index.html#results">Read in the full report →</a><a href="conclusion.html">Next · Conclusion →</a></div></main>
+<footer>Pusan National University · February 2027<a href="index.html#contents">Report contents ↑</a></footer></body></html>
