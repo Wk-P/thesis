@@ -1,10 +1,10 @@
-:root{font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans",sans-serif;--ink:#263b32;--muted:#58695f;--accent:#31644c;--line:#dce3dc;--soft:#edf2eb;color:var(--ink);background:#f7f8f5;-webkit-font-smoothing:antialiased}
+:root{font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans",sans-serif;--ink:#263b32;--muted:#58695f;--accent:#31644c;--line:#dce3dc;--soft:#edf2eb;color:var(--ink);background:#f7f8f5;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 body{margin:auto;max-width:1120px;padding:0 40px}
 a{color:var(--accent);font-weight:600;text-underline-offset:4px}
 a:focus-visible,video:focus-visible{outline:3px solid #609171;outline-offset:4px}
 header,footer,nav,.pager,.links,.row,.equation{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header,footer{font-size:13px;color:var(--muted);padding:24px 0}
+header,footer{font-size:13px;color:var(--muted);padding:20px 0}
 header a{font-size:15px;color:var(--ink);font-weight:700}
 header a,nav a,.pager a,.links a{text-decoration:none}
 a:hover{text-decoration:underline}
@@ -12,24 +12,24 @@ nav{padding:9px 0;border-block:1px solid var(--line);gap:2px}
 nav a{font-weight:450;color:var(--muted);padding:9px 10px;font-size:14px;line-height:1.5;border-radius:7px;white-space:nowrap}
 nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--accent);text-decoration:none}
 nav a[aria-current]{font-weight:650}
-main{max-width:834px;margin:54px auto 0}
-.label,caption{font-size:12px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-weight:700;text-align:left}
+main{max-width:780px;margin:40px auto 0}
+.label,caption{font-size:12px;color:var(--accent);letter-spacing:.085em;text-transform:uppercase;font-weight:700;text-align:left}
 h1,h2,strong{letter-spacing:-.035em;line-height:1.17;text-wrap:balance}
-h1{font-size:clamp(32px,3.5vw,44px);margin:14px 0 22px}
-h2{font-size:24px;margin:32px 0 12px}
+h1{font-size:clamp(29px,3vw,36px);line-height:1.2;margin:10px 0 16px;font-weight:680}
+h2{font-size:22px;line-height:1.32;margin:30px 0 10px;font-weight:650;letter-spacing:-.025em}
 .by,small,figcaption,.pager,table,.links,.hosts,.row,.legend{font-size:14px;line-height:1.65}
 small,.by{display:block;color:var(--muted)}
-p{margin:0 0 16px}
-.lead{font-size:18px;margin:20px 0 26px;color:var(--muted)}
-figure,.band,dl,.equation{margin:24px 0;padding:24px 26px;border:1px solid var(--line);border-radius:12px;background:white;break-inside:avoid}
+p{margin:0 0 14px;text-wrap:pretty}
+.lead{font-size:17px;line-height:1.65;margin:16px 0 22px;color:#40584b}
+figure,.band,dl,.equation{margin:24px 0;padding:21px 23px;border:1px solid var(--line);border-radius:12px;background:white;break-inside:avoid}
 .band,.equation{background:var(--soft)}
 .numbers,.hosts,.plots,.paired,.routes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}
 .numbers{grid-template-columns:repeat(3,1fr);margin:18px 0;font-size:14px;color:var(--muted)}
 .numbers>div+div{border-left:1px solid #ccd8ce;padding-left:24px}
-strong{display:block;font-size:clamp(28px,3.2vw,40px);margin-bottom:4px;color:var(--ink);font-weight:680}
+strong{display:block;font-size:clamp(26px,2.7vw,33px);margin-bottom:4px;color:var(--ink);font-weight:680}
 .band p{margin:0;padding-top:15px;border-top:1px solid #ccd8ce}
-figcaption{font-weight:650;color:var(--accent);margin-bottom:15px}
-figure small{margin-top:14px;font-size:13px}
+figcaption{font-size:16px;line-height:1.45;font-weight:650;color:var(--accent);margin-bottom:15px}
+figure small{margin-top:14px;font-size:14px}
 svg,img,video{display:block;width:100%;height:auto}
 video{max-width:620px;margin:0 auto 15px;border-radius:10px;aspect-ratio:16/9}
 .routes{grid-template-columns:1.55fr 1fr;gap:36px}
@@ -37,8 +37,8 @@ video{max-width:620px;margin:0 auto 15px;border-radius:10px;aspect-ratio:16/9}
 .legend p{border-top:3px solid var(--accent);margin:16px 0 0;padding-top:9px;color:var(--accent);font-variant-numeric:tabular-nums}
 .legend .excluded{color:#875026;border-top:3px dashed #98602f}
 .equation{padding:14px 20px;flex-wrap:wrap}
-.equation span{font:21px Georgia,serif}
-dl{display:grid;grid-template-columns:150px 1fr;gap:16px}
+.equation span{font:20px Georgia,serif}
+dl{display:grid;grid-template-columns:125px 1fr;gap:16px}
 dt{color:var(--accent);font-weight:650}
 dd{margin:0}
 .track{display:flex;background:var(--soft);margin:10px 0;flex:1;border-radius:4px;overflow:hidden}
@@ -61,38 +61,62 @@ th{background:var(--soft)}
 .links{justify-content:flex-start;flex-wrap:wrap;gap:14px 24px}
 .pager,footer{margin-top:38px;border-top:1px solid var(--line);padding:20px 0}
 footer{margin-top:12px;font-size:12px}
-@media screen and (max-width:940px){
+.by b{color:var(--ink)}
+main>p,.notes p{max-width:76ch}
+.numbers,.row,table{font-variant-numeric:tabular-nums}
+.steps b{display:block;margin-bottom:3px;color:var(--accent);font-size:17px}
+.steps li:first-child{padding-top:0}
+.steps li:last-child{border:0;padding-bottom:0}
+.notes{margin:22px 0 0;border-block:1px solid var(--line)}
+.notes p{font-size:15px;color:var(--muted)}
+.menu{display:none}
+summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--accent);padding:12px 0}
+summary:focus-visible{outline:3px solid #609171}
+.refs{margin-top:0}
+.refs li{padding-block:9px}
+.refs li:last-child{border:0}
+@media screen and (max-width:990px){
  nav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
  body{padding:0 24px}
- main{margin-top:36px}
+ main{margin-top:32px}
 }
 @media screen and (max-width:680px){
  body{padding:0 20px}
  header{display:grid;gap:2px;padding:16px 0;font-size:12px}
- nav{grid-template-columns:repeat(2,1fr);text-align:left}
- nav a{font-size:13px;padding:8px}
- main{margin-top:28px}
- h1{font-size:clamp(27px,7.2vw,34px);overflow-wrap:anywhere}
- .lead{font-size:17px}
+ body>nav{display:none}
+ .menu{display:block;border-block:1px solid var(--line)}
+ .menu nav{grid-template-columns:repeat(2,1fr);text-align:left;border:0;padding:0 0 10px}
+ nav a{font-size:14px;padding:10px 6px}
+ main{margin-top:24px}
+ h1{font-size:clamp(25px,6.7vw,30px);overflow-wrap:anywhere}
+ .lead{font-size:16px}
+ h2{font-size:20px}
  .routes,.plots,.paired,.hosts,.numbers,dl{grid-template-columns:1fr;gap:14px}
  dl{gap:6px}dd+dt{margin-top:10px}
- .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}
+ .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
  .legend>b{grid-column:1/-1}
  .legend p{margin:0}
  figure,.band,dl,.equation{padding:16px}
- .numbers>div,.numbers>div+div{padding:0;border:0;display:flex;align-items:center;gap:10px;font-size:12px}
- strong{min-width:4.6em;font-size:23px;margin:0}
+ .numbers>div,.numbers>div+div{padding:0;border:0;display:flex;align-items:center;gap:10px;font-size:14px}
+ strong{min-width:4.6em;font-size:22px;margin:0}
  .row span{width:90px}.row b{width:60px}
  .equation span{font-size:18px}
  td,th{padding:9px 3px}
- table,.row{font-size:12px}
+ table,.row{font-size:13px}
+}
+@media screen and (max-width:380px){
+ .legend{grid-template-columns:1fr}
+ .numbers>div,.numbers>div+div{font-size:13px;gap:6px}
+ .plots,.routes,.paired img{margin-inline:-6px}
+ .pager{font-size:13px}
+ .equation span{font-size:16px}
 }
 @page{size:A4;margin:15mm}
 @media print{
  :root{background:white;font-size:10pt;line-height:1.45;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body{padding:0}nav,.pager{display:none}
  header,footer{padding:8px 0}main{margin:14px 0}
- h1{font-size:23pt;margin:8px 0 12px}h2{font-size:15pt;margin:15px 0 6px}
+ h1{font-size:21pt;margin:8px 0 12px}h2{font-size:15pt;margin:15px 0 6px}
  .lead{font-size:12pt;margin:12px 0}
  p{margin-bottom:8px}
  figure,.band,dl,.equation{padding:12px;margin:12px 0}
@@ -100,5 +124,13 @@ footer{margin-top:12px;font-size:12px}
  .paired{grid-template-columns:36% 1fr}
  .paired p,table,small,.refs,figcaption,.by{font-size:10pt}
  video{max-width:380px}
- th,td,li{padding-block:6px}
+ th,td,li,.refs li{padding-block:5px}
+ .steps b,figcaption{font-size:11pt}
+ .notes{margin-top:10px}
+ .notes::details-content{content-visibility:visible;display:block}
+ .notes p{font-size:9.5pt;margin-bottom:5px}
+ summary{list-style:none;font-size:10pt;padding:5px 0}
+ .row .track{margin:5px 0}
+ .equation span{font-size:14pt}
+ dl{gap:8px}
 }

@@ -3,10 +3,11 @@
 <title>Why the nearest host can be the wrong choice | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
 <nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html" aria-current="page">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<details class="menu"><summary>Report contents</summary><nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html" aria-current="page">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav></details>
 <main><div class="label">02 &nbsp; / &nbsp; 08 &emsp; Motivation</div>
-<h1>Why the nearest host can be the wrong choice</h1>
+<h1>When the nearest host is off limits</h1>
 
-<p class="lead">Running services near users shortens network paths. Sharing an edge host can improve utilization, but co-location can expose information between services.</p>
+<p class="lead">Nearby hosts shorten network paths, but services that could expose information to one another must run on separate hosts.</p>
 
 <figure class="distance" id="distance">
 <figcaption>Manhattan distance · One client, two hosts</figcaption>
@@ -31,9 +32,9 @@
 <g stroke="white" stroke-width="3"><circle cx="64" cy="128" r="9" fill="#263b32"/><rect x="183" y="55" width="18" height="18" rx="4" fill="#98602f"/><rect x="311" y="183" width="18" height="18" rx="4" fill="#31644c"/></g>
 </g></svg>
 <div class="legend"><b>Client (1, 2)</b><p class="excluded"><b>Host 1 (3, 3) · Conflict</b>2 + 1 = 3 km &nbsp;→&nbsp; 15 μs</p><p><b>Host 2 (5, 1) · Eligible</b>4 + 1 = 5 km &nbsp;→&nbsp; 25 μs</p></div></div>
-<small>Illustrative coordinates in kilometers. Each grid square measures 1 km per side. At 200,000 km/s, each kilometer adds 5 μs of one-way propagation time.</small></figure>
-<p>Both hosts have enough space. The nearer host already runs a service that must stay separate from the incoming one. Choosing Host 2 adds 10 μs but keeps the two services apart.</p>
-<h2>The research question</h2><p>As more services arrive, each decision changes the remaining options. Can a single pass through the services approach the quality of a global optimization while enforcing both constraints at every step?</p>
+<small>Each grid square spans 1 km per side. At 200,000 km/s, each kilometer adds 5 μs.</small></figure>
+<p>Both hosts have room. A privacy conflict rules out Host 1, so the service goes to Host 2. The extra 2 km adds 10 μs of one-way delay.</p>
+<h2>Research question</h2><p>Can a policy place services in one pass, respect both constraints and still come close to the quality of a global optimization?</p>
 <small>Thesis §§1.1–1.2 and 3.3</small>
 <div class="pager"><a href="index.html">← Overview</a><a href="model.html">System Model →</a></div></main>
 <footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>02 / 08</span></footer></body></html>

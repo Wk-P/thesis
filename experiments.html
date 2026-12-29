@@ -3,20 +3,25 @@
 <title>How often did the policy finish? | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
 <nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html" aria-current="page">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<details class="menu"><summary>Report contents</summary><nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html" aria-current="page">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav></details>
 <main><div class="label">06 &nbsp; / &nbsp; 08 &emsp; Experiments</div>
-<h1>How often did the policy finish?</h1>
+<h1>Completion, quality and speed</h1>
 
-<p class="lead">Masked PPO completed 99.44% of weighted-sum attempts. Of the 84 early exits, 83 occurred when services outnumbered hosts.</p>
+<p class="lead">Masked PPO completed 99.44% of weighted-sum attempts. Of the 84 early exits, 83 occurred in the scenario with 15 services and 10 hosts.</p>
 
-<p>The model used Manhattan paths in a 20 km × 20 km area. Each scenario used 50,000 synthetic training instances and 5,000 feasible test instances. Each policy trained for 20 million steps, then made one greedy pass per test case.</p>
+
 <table><caption>Weighted sum · Thesis Table 5.2</caption><thead><tr><th>Hosts / services</th><th>Feasible</th><th>Exits</th><th>Mean gap</th></tr></thead><tbody>
 <tr><td>10 / 15</td><td>98.34%</td><td>83</td><td>3.09%</td></tr>
 <tr><td>10 / 10</td><td>99.98%</td><td>1</td><td>1.29%</td></tr>
 <tr><td>15 / 10</td><td>100.00%</td><td>0</td><td>1.44%</td></tr></tbody></table>
-<h2>Placement quality</h2><p>On feasible completions, the mean gaps to the ILP reference were <b>4.11%</b> for utilization, <b>1.55%</b> for latency and <b>1.94%</b> for the weighted sum. Each scenario counted equally.</p>
-<figure class="paired"><img src="plates/48-338.png" alt="Figure 5.3(c). On shared completions, masked PPO had a smaller weighted-sum gap than three of four baselines."><div><figcaption>Smaller gaps are better</figcaption><p>Each pair uses only cases both methods completed. TSP-D narrowly beat masked PPO on this measure, 1.86% versus 1.95%, but finished fewer attempts overall, 97.29% versus 99.44%.</p></div></figure>
+<h2>Placement quality</h2>
+<p>The mean gap to the integer linear programming (ILP) reference was <b>4.11%</b> for utilization, <b>1.55%</b> for latency and <b>1.94%</b> for the weighted sum. These averages include only feasible completions and give each scenario equal weight.</p>
+<figure class="paired"><img src="plates/48-338.png" alt="Figure 5.3(c). On shared completions, masked PPO had a smaller weighted-sum gap than three of four baselines."><div><figcaption>Why the chart shows 1.95%</figcaption><p>Each comparison uses only cases both methods completed. On the 14,588 cases shared with TSP-D, masked PPO had a 1.95% gap versus 1.86% for TSP-D. Across all attempts, TSP-D completed 97.29%.</p></div></figure>
 <h2>Decision time</h2><div class="row"><span>Masked PPO</span><div class="track"><i style="width:3.882%"></i></div><b>12.5 ms</b></div>
 <div class="row"><span>ILP reference</span><div class="track"><i style="width:100%"></i></div><b>322 ms</b></div>
-<small>Thesis §5.5 · Weighted sum, one CPU thread, first 200 cases per scenario. Training and model loading are excluded. The study used small static instances and one training seed.</small>
+<small>Weighted sum · One CPU thread · First 200 cases per scenario. Timing excludes training and model loading.</small>
+<details class="notes"><summary>Experimental setup and limitations</summary>
+<p>Each scenario used 50,000 synthetic training instances and 5,000 test cases with known feasible assignments. The model used Manhattan paths in a 20 km × 20 km area. Each policy trained for 20 million steps and made one greedy pass per case.</p>
+<p>The study used small static workloads and one training seed per configuration. The solver could retain a feasible solution at its time limit, so the reference may differ from the true optimum.</p></details>
 <div class="pager"><a href="policy.html">← Proposed Method</a><a href="resources.html">Resources →</a></div></main>
 <footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>06 / 08</span></footer></body></html>

@@ -3,13 +3,18 @@
 <title>Three ways to judge a placement | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
 <nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html" aria-current="page">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<details class="menu"><summary>Report contents</summary><nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html" aria-current="page">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav></details>
 <main><div class="label">04 &nbsp; / &nbsp; 08 &emsp; Optimization</div>
 <h1>Three ways to judge a placement</h1>
 
-<p class="lead">Integer linear programming (ILP) provides a reference for each objective. A binary variable records whether a service runs on a given host.</p>
+<p class="lead">The integer program assigns each service to a host under the same capacity and privacy rules as the learned policy. Changing the objective changes which feasible placement scores best.</p>
 
-<dl><dt>Utilization</dt><dd>Maximize average resource utilization (AR) across active hosts. Fixing the number of active hosts makes this a linear subproblem.</dd><dt>Latency</dt><dd>Minimize mean one-way propagation time using <a href="model.html#latency">Manhattan distance</a>.</dd><dt>Weighted sum</dt><dd>Maximize 0.30 × AR + 0.70 × (1 − D / D<sub>ref</sub>). Here D is mean Manhattan distance. In the 20 km × 20 km area, the maximum distance D<sub>ref</sub> is 20 + 20 = 40 km (Eq. 3.12).</dd></dl>
-<figure><figcaption>What changes when utilization gets more weight?</figcaption><div class="plots">
+<dl><dt>Utilization</dt><dd>Maximize average resource utilization (AR) across active hosts.</dd>
+<dt>Latency</dt><dd>Minimize the mean <a href="model.html#latency">Manhattan distance</a> to clients and hence the propagation delay.</dd>
+<dt>Weighted sum</dt><dd>Balance utilization and proximity. Calibration assigned 30% of the score to utilization and 70% to proximity.</dd></dl>
+<div class="equation"><span>J = 0.30 × AR + 0.70 × (1 − D / D<sub>ref</sub>)</span><small>Eq. 3.12</small></div>
+<p>Here <var>D</var> is mean distance. The maximum Manhattan distance <var>D</var><sub>ref</sub> across the 20 km × 20 km region is 40 km.</p>
+<figure><figcaption>Higher utilization comes with longer paths</figcaption><div class="plots">
 <img src="plates/60-90.png" alt="Figure B.1(h). Average utilization rises as the weight on utilization increases.">
 <img src="plates/60-338.png" alt="Figure B.1(i). Mean propagation latency increases as well."></div>
 <small>Thesis Appendix B · 15 hosts and 10 services. Blue diamonds show masked PPO.</small></figure>

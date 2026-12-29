@@ -3,16 +3,17 @@
 <title>Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
 <nav aria-label="Report sections"><a href="index.html" aria-current="page">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<details class="menu"><summary>Report contents</summary><nav aria-label="Report sections"><a href="index.html" aria-current="page">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav></details>
 <main><div class="label">01 &nbsp; / &nbsp; 08 &emsp; Overview</div>
 <h1>Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement</h1>
-<div class="by">Zhou Lingxiao &nbsp; · &nbsp; Department of Information Convergence Engineering<br>Advisor &nbsp; Kim Taewoon &nbsp; · &nbsp; CIS Lab</div>
-<p class="lead">Can a learned policy place services quickly without overloading an edge host or putting conflicting services together?</p>
+<div class="by"><b>Zhou Lingxiao</b> · CIS Lab · Advisor Kim Taewoon<br>Department of Information Convergence Engineering</div>
+<p class="lead">A graph transformer ranks edge hosts. Before each placement, an action mask removes hosts that lack capacity or already run a conflicting service.</p>
 
-<section class="band"><div class="label">Masked PPO &nbsp; / &nbsp; Weighted-sum objective</div>
+<section class="band"><div class="label">Weighted-sum results · Masked PPO</div>
 <div class="numbers"><div><strong>99.44%</strong>Feasible completion</div><div><strong>1.94%</strong>Mean relative gap</div><div><strong>12.5 ms</strong>Mean decision time</div></div>
-<p>The policy completed 14,916 of 15,000 attempts. The other 84 stopped early. No placement step violated either constraint.</p></section>
-<h2>How it works</h2><p>A graph transformer ranks potential hosts. An action mask excludes choices that would break capacity or privacy rules. Integer programming provides a reference for evaluating completed placements.</p>
-<p>On a 600-case timing subset, the policy took 12.5 ms on average compared with 322 ms for integer programming. Early exits still require a fallback.</p>
+<p>Of 15,000 attempts, 14,916 finished without a violation. The other 84 stopped when no eligible host remained.</p></section>
+<h2>What the results mean</h2>
+<p>On completed cases, the policy scored 1.94% below the integer programming reference on average. In a separate 600-case timing test, it chose a placement in 12.5 ms versus 322 ms for the solver.</p>
 <p class="links"><a href="policy.html">See the method →</a><a href="experiments.html">Compare results →</a></p>
 <div class="pager"><a href="references.html">← References</a><a href="motivation.html">Motivation →</a></div></main>
 <footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>01 / 08</span></footer></body></html>

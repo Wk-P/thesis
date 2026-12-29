@@ -3,18 +3,21 @@
 <title>Rank the hosts, then rule out unsafe choices | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
 <nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html" aria-current="page">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<details class="menu"><summary>Report contents</summary><nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html" aria-current="page">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav></details>
 <main><div class="label">05 &nbsp; / &nbsp; 08 &emsp; Proposed Method</div>
-<h1>Rank the hosts, then rule out unsafe choices</h1>
+<h1>How masked PPO selects a host</h1>
 
-<p class="lead">A graph transformer scores hosts. Proximal policy optimization (PPO) trains the policy. Action masking enforces the rules.</p>
+<p class="lead">The model learns to rank hosts. At each step, the mask limits the choice to hosts that satisfy both constraints.</p>
 
-<ol class="steps"><li><b>Encode the network.</b> The transformer reads service demands, remaining capacity, conflicts, current assignments and Manhattan distances. Attention connects each service to its possible hosts.</li>
-<li><b>Learn the ranking.</b> PPO updates the policy using the selected objective. During evaluation, the largest remaining service goes first.</li>
-<li><b>Apply the mask.</b> Exclude every host that lacks space or has a conflict. Pick the highest-scoring eligible host, update its capacity and repeat. If none qualifies, return EXIT.</li></ol>
-<figure><figcaption>How the constraint checks affect violations</figcaption><div class="plots">
+<ol class="steps">
+<li><b>Graph transformer</b>Each service and host has a token. Attention uses conflicts, assignments, available capacity and Manhattan distances to score the hosts for the next service.</li>
+<li><b>Proximal policy optimization (PPO)</b>During training, the actor scores hosts and the critic estimates the expected return. PPO uses that estimate to adjust the ranking toward the chosen objective.</li>
+<li><b>Action masking</b>At evaluation, the policy processes larger demands first. It picks the highest-scoring eligible host and updates its free capacity. If no host qualifies, it exits without retrying.</li>
+</ol>
+<figure><figcaption>Privacy and capacity violations by method</figcaption><div class="plots">
 <img src="plates/42-479.png" alt="Privacy violation rates for masking, unconstrained PPO, Lagrangian and repair were 0, 0.47, 0.41 and 0.40 percent.">
 <img src="plates/44-90.png" alt="Capacity violation rates were 0, 0.11, 4.37 and 0.11 percent."></div>
 <small>Thesis Fig. 5.2(a, d) · Utilization objective. M = masking, U = unconstrained, L = Lagrangian, R = repair.</small></figure>
-<p>Only masked PPO recorded zero violations of both types across all three objectives. A safe decision can still leave a later service without a host.</p>
+<p>Only masked PPO recorded zero violations across all three objectives. Masking protects each decision, but an earlier choice can still leave a later service without a host.</p>
 <div class="pager"><a href="optimization.html">← Optimization</a><a href="experiments.html">Experiments →</a></div></main>
 <footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>05 / 08</span></footer></body></html>
