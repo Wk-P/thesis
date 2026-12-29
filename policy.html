@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rank the hosts, then rule out unsafe choices | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="index.html"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 2 38 12 20 22 2 12Z M2 20 20 30 38 20 M2 28 20 38 38 28"/></svg>Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
+<body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
 <nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html" aria-current="page">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
 <main><div class="label">05 &nbsp; / &nbsp; 08 &emsp; Proposed Method</div>
 <h1>Rank the hosts, then rule out unsafe choices</h1>
 
 <p class="lead">A graph transformer scores hosts. Proximal policy optimization (PPO) trains the policy. Action masking enforces the rules.</p>
 
-<ol class="steps"><li><b>Encode the network.</b> The transformer reads service demands, remaining capacity, conflicts, current assignments and distances. Attention connects each service to its possible hosts.</li>
+<ol class="steps"><li><b>Encode the network.</b> The transformer reads service demands, remaining capacity, conflicts, current assignments and Manhattan distances. Attention connects each service to its possible hosts.</li>
 <li><b>Learn the ranking.</b> PPO updates the policy using the selected objective. During evaluation, the largest remaining service goes first.</li>
 <li><b>Apply the mask.</b> Exclude every host that lacks space or has a conflict. Pick the highest-scoring eligible host, update its capacity and repeat. If none qualifies, return EXIT.</li></ol>
 <figure><figcaption>How the constraint checks affect violations</figcaption><div class="plots">

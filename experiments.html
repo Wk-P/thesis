@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How often did the policy finish? | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="index.html"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 2 38 12 20 22 2 12Z M2 20 20 30 38 20 M2 28 20 38 38 28"/></svg>Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
+<body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
 <nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html" aria-current="page">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
 <main><div class="label">06 &nbsp; / &nbsp; 08 &emsp; Experiments</div>
 <h1>How often did the policy finish?</h1>
 
 <p class="lead">Masked PPO completed 99.44% of weighted-sum attempts. Of the 84 early exits, 83 occurred when services outnumbered hosts.</p>
 
-<p>Each scenario used 50,000 synthetic training instances and 5,000 feasible test instances. Each policy trained for 20 million steps, then made one greedy pass per test case.</p>
+<p>The model used Manhattan paths in a 20 km × 20 km area. Each scenario used 50,000 synthetic training instances and 5,000 feasible test instances. Each policy trained for 20 million steps, then made one greedy pass per test case.</p>
 <table><caption>Weighted sum · Thesis Table 5.2</caption><thead><tr><th>Hosts / services</th><th>Feasible</th><th>Exits</th><th>Mean gap</th></tr></thead><tbody>
 <tr><td>10 / 15</td><td>98.34%</td><td>83</td><td>3.09%</td></tr>
 <tr><td>10 / 10</td><td>99.98%</td><td>1</td><td>1.29%</td></tr>
