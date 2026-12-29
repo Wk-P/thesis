@@ -190,3 +190,6 @@ footer{border-bottom:none}
 .cover h1{font-size:clamp(26px,3vw,34px)}
 #contents a{column-gap:5px}
 @media print{.cover h1{font-size:21pt}}
+.refs li{overflow-wrap:anywhere;break-inside:avoid;scroll-margin-top:16px}
+.refs li::marker{content:"[" counter(list-item) "] ";font-variant-numeric:tabular-nums}
+.refs li:target{background:var(--soft)}
