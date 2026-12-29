@@ -1,13 +1,135 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What makes a placement feasible? | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="index.html">Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
-<nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html" aria-current="page">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
-<details class="menu"><summary>Report contents</summary><nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html" aria-current="page">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav></details>
-<main><div class="label">03 &nbsp; / &nbsp; 08 &emsp; System Model</div>
-<h1>What makes a placement feasible?</h1>
+<title>System Model and Problem Formulation | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html">Pusan National University</a><a href="index.html#contents">Contents</a><a href="resources.html">Resources</a></header>
 
-<p class="lead">Each service needs exactly one edge computing unit (ECU) that meets two conditions.</p>
+<details class="menu"><summary>Thesis contents</summary>
+<nav aria-label="Thesis contents"><a class="home" href="index.html#contents">Contents</a>
+<div class="branch">
+<a class="level0" href="motivation.html"><span>1</span><span>Introduction</span><small>1</small></a>
+<details><summary aria-label="Sections in chapter 1"></summary><div class="sub">
+<a class="level1" href="motivation.html#s1.1"><span>1.1</span><span>Edge Computing, Service Placement and Privacy</span><small>1</small></a>
+<a class="level1" href="motivation.html#s1.2"><span>1.2</span><span>Research Problem and Contributions</span><small>2</small></a>
+<a class="level1" href="motivation.html#s1.3"><span>1.3</span><span>Thesis Organization</span><small>4</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="background.html"><span>2</span><span>Background and Related Work</span><small>5</small></a>
+<details><summary aria-label="Sections in chapter 2"></summary><div class="sub">
+<a class="level1" href="background.html#s2.1"><span>2.1</span><span>Privacy-Preserving Service Placement</span><small>5</small></a>
+<a class="level1" href="background.html#s2.2"><span>2.2</span><span>Placement Objectives</span><small>6</small></a>
+<a class="level2" href="background.html#s2.2.1"><span>2.2.1</span><span>Average Resource Utilization (AR)</span><small>6</small></a>
+<a class="level2" href="background.html#s2.2.2"><span>2.2.2</span><span>Propagation Latency</span><small>6</small></a>
+<a class="level2" href="background.html#s2.2.3"><span>2.2.3</span><span>Weighted-Sum Objective</span><small>7</small></a>
+<a class="level1" href="background.html#s2.3"><span>2.3</span><span>Reinforcement Learning for Service Placement</span><small>8</small></a>
+<a class="level1" href="background.html#s2.4"><span>2.4</span><span>Handling Hard Constraints in Reinforcement Learning</span><small>9</small></a>
+<a class="level1" href="background.html#s2.5"><span>2.5</span><span>Comparison of Related Work</span><small>10</small></a></div></details></div>
+<div class="branch">
+<a class="level0" aria-current="page" href="model.html"><span>3</span><span>System Model and Problem Formulation</span><small>12</small></a>
+<details open><summary aria-label="Sections in chapter 3"></summary><div class="sub">
+<a class="level1" href="model.html#s3.1"><span>3.1</span><span>System Model and Constraints</span><small>12</small></a>
+<a class="level1" href="model.html#s3.2"><span>3.2</span><span>Average Resource Utilization (AR)</span><small>14</small></a>
+<a class="level1" href="model.html#s3.3"><span>3.3</span><span>Propagation Latency</span><small>15</small></a>
+<a class="level1" href="model.html#s3.4"><span>3.4</span><span>Weighted-Sum Objective</span><small>16</small></a>
+<a class="level1" href="model.html#s3.5"><span>3.5</span><span>Integer Linear Programming</span><small>17</small></a>
+<a class="level1" href="model.html#s3.6"><span>3.6</span><span>Computational Complexity</span><small>18</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="policy.html"><span>4</span><span>Proposed Safe Reinforcement Learning Framework</span><small>20</small></a>
+<details><summary aria-label="Sections in chapter 4"></summary><div class="sub">
+<a class="level1" href="policy.html#s4.1"><span>4.1</span><span>Markov Decision Process Formulation</span><small>20</small></a>
+<a class="level2" href="policy.html#s4.1.1"><span>4.1.1</span><span>State Space</span><small>20</small></a>
+<a class="level2" href="policy.html#s4.1.2"><span>4.1.2</span><span>Action Space and Transition Probability</span><small>21</small></a>
+<a class="level2" href="policy.html#s4.1.3"><span>4.1.3</span><span>Feasible Assignments</span><small>22</small></a>
+<a class="level1" href="policy.html#s4.2"><span>4.2</span><span>Reward Functions</span><small>23</small></a>
+<a class="level2" href="policy.html#s4.2.1"><span>4.2.1</span><span>Average Resource Utilization (AR)</span><small>23</small></a>
+<a class="level2" href="policy.html#s4.2.2"><span>4.2.2</span><span>Propagation Latency</span><small>23</small></a>
+<a class="level2" href="policy.html#s4.2.3"><span>4.2.3</span><span>Weighted-Sum Objective</span><small>23</small></a>
+<a class="level1" href="policy.html#s4.3"><span>4.3</span><span>Graph Transformer Policy</span><small>24</small></a>
+<a class="level1" href="policy.html#s4.4"><span>4.4</span><span>Constraint-Handling Methods</span><small>25</small></a>
+<a class="level2" href="policy.html#s4.4.1"><span>4.4.1</span><span>Unconstrained and Lagrangian Methods</span><small>25</small></a>
+<a class="level2" href="policy.html#s4.4.2"><span>4.4.2</span><span>Action Repair</span><small>26</small></a>
+<a class="level2" href="policy.html#s4.4.3"><span>4.4.3</span><span>Action Masking</span><small>26</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="experiments.html"><span>5</span><span>Experimental Results and Analysis</span><small>29</small></a>
+<details><summary aria-label="Sections in chapter 5"></summary><div class="sub">
+<a class="level1" href="experiments.html#s5.1"><span>5.1</span><span>Experimental Setup</span><small>29</small></a>
+<a class="level1" href="experiments.html#s5.2"><span>5.2</span><span>Constraint Handling within PPO</span><small>30</small></a>
+<a class="level1" href="experiments.html#s5.3"><span>5.3</span><span>Completion and Early Exit by Scenario</span><small>37</small></a>
+<a class="level1" href="experiments.html#s5.4"><span>5.4</span><span>Paired Comparison of PPO-M with Placement Baselines</span><small>38</small></a>
+<a class="level1" href="experiments.html#s5.5"><span>5.5</span><span>Discussion and Limitations</span><small>41</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="conclusion.html"><span>6</span><span>Conclusion and Future Work</span><small>42</small></a>
+<details><summary aria-label="Sections in chapter 6"></summary><div class="sub">
+<a class="level1" href="conclusion.html#s6.1"><span>6.1</span><span>Average Resource Utilization (AR)</span><small>42</small></a>
+<a class="level1" href="conclusion.html#s6.2"><span>6.2</span><span>Propagation Latency</span><small>42</small></a>
+<a class="level1" href="conclusion.html#s6.3"><span>6.3</span><span>Weighted-Sum Objective</span><small>42</small></a>
+<a class="level1" href="conclusion.html#s6.4"><span>6.4</span><span>Future Work</span><small>43</small></a></div></details></div>
+<a class="level0" href="references.html"><span></span><span>References</span><small>44</small></a>
+<a class="level0" href="appendices.html#A"><span>Appendix A</span><span>Experimental Configuration</span><small>47</small></a>
+<a class="level0" href="appendices.html#B"><span>Appendix B</span><span>Sensitivity Analysis of the Weighted-Sum Objective</span><small>48</small></a><a class="extra" href="resources.html">Supplementary resources ↗</a></nav></details><div class="layout"><aside>
+<nav aria-label="Thesis contents"><a class="home" href="index.html#contents">Contents</a>
+<div class="branch">
+<a class="level0" href="motivation.html"><span>1</span><span>Introduction</span><small>1</small></a>
+<details><summary aria-label="Sections in chapter 1"></summary><div class="sub">
+<a class="level1" href="motivation.html#s1.1"><span>1.1</span><span>Edge Computing, Service Placement and Privacy</span><small>1</small></a>
+<a class="level1" href="motivation.html#s1.2"><span>1.2</span><span>Research Problem and Contributions</span><small>2</small></a>
+<a class="level1" href="motivation.html#s1.3"><span>1.3</span><span>Thesis Organization</span><small>4</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="background.html"><span>2</span><span>Background and Related Work</span><small>5</small></a>
+<details><summary aria-label="Sections in chapter 2"></summary><div class="sub">
+<a class="level1" href="background.html#s2.1"><span>2.1</span><span>Privacy-Preserving Service Placement</span><small>5</small></a>
+<a class="level1" href="background.html#s2.2"><span>2.2</span><span>Placement Objectives</span><small>6</small></a>
+<a class="level2" href="background.html#s2.2.1"><span>2.2.1</span><span>Average Resource Utilization (AR)</span><small>6</small></a>
+<a class="level2" href="background.html#s2.2.2"><span>2.2.2</span><span>Propagation Latency</span><small>6</small></a>
+<a class="level2" href="background.html#s2.2.3"><span>2.2.3</span><span>Weighted-Sum Objective</span><small>7</small></a>
+<a class="level1" href="background.html#s2.3"><span>2.3</span><span>Reinforcement Learning for Service Placement</span><small>8</small></a>
+<a class="level1" href="background.html#s2.4"><span>2.4</span><span>Handling Hard Constraints in Reinforcement Learning</span><small>9</small></a>
+<a class="level1" href="background.html#s2.5"><span>2.5</span><span>Comparison of Related Work</span><small>10</small></a></div></details></div>
+<div class="branch">
+<a class="level0" aria-current="page" href="model.html"><span>3</span><span>System Model and Problem Formulation</span><small>12</small></a>
+<details open><summary aria-label="Sections in chapter 3"></summary><div class="sub">
+<a class="level1" href="model.html#s3.1"><span>3.1</span><span>System Model and Constraints</span><small>12</small></a>
+<a class="level1" href="model.html#s3.2"><span>3.2</span><span>Average Resource Utilization (AR)</span><small>14</small></a>
+<a class="level1" href="model.html#s3.3"><span>3.3</span><span>Propagation Latency</span><small>15</small></a>
+<a class="level1" href="model.html#s3.4"><span>3.4</span><span>Weighted-Sum Objective</span><small>16</small></a>
+<a class="level1" href="model.html#s3.5"><span>3.5</span><span>Integer Linear Programming</span><small>17</small></a>
+<a class="level1" href="model.html#s3.6"><span>3.6</span><span>Computational Complexity</span><small>18</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="policy.html"><span>4</span><span>Proposed Safe Reinforcement Learning Framework</span><small>20</small></a>
+<details><summary aria-label="Sections in chapter 4"></summary><div class="sub">
+<a class="level1" href="policy.html#s4.1"><span>4.1</span><span>Markov Decision Process Formulation</span><small>20</small></a>
+<a class="level2" href="policy.html#s4.1.1"><span>4.1.1</span><span>State Space</span><small>20</small></a>
+<a class="level2" href="policy.html#s4.1.2"><span>4.1.2</span><span>Action Space and Transition Probability</span><small>21</small></a>
+<a class="level2" href="policy.html#s4.1.3"><span>4.1.3</span><span>Feasible Assignments</span><small>22</small></a>
+<a class="level1" href="policy.html#s4.2"><span>4.2</span><span>Reward Functions</span><small>23</small></a>
+<a class="level2" href="policy.html#s4.2.1"><span>4.2.1</span><span>Average Resource Utilization (AR)</span><small>23</small></a>
+<a class="level2" href="policy.html#s4.2.2"><span>4.2.2</span><span>Propagation Latency</span><small>23</small></a>
+<a class="level2" href="policy.html#s4.2.3"><span>4.2.3</span><span>Weighted-Sum Objective</span><small>23</small></a>
+<a class="level1" href="policy.html#s4.3"><span>4.3</span><span>Graph Transformer Policy</span><small>24</small></a>
+<a class="level1" href="policy.html#s4.4"><span>4.4</span><span>Constraint-Handling Methods</span><small>25</small></a>
+<a class="level2" href="policy.html#s4.4.1"><span>4.4.1</span><span>Unconstrained and Lagrangian Methods</span><small>25</small></a>
+<a class="level2" href="policy.html#s4.4.2"><span>4.4.2</span><span>Action Repair</span><small>26</small></a>
+<a class="level2" href="policy.html#s4.4.3"><span>4.4.3</span><span>Action Masking</span><small>26</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="experiments.html"><span>5</span><span>Experimental Results and Analysis</span><small>29</small></a>
+<details><summary aria-label="Sections in chapter 5"></summary><div class="sub">
+<a class="level1" href="experiments.html#s5.1"><span>5.1</span><span>Experimental Setup</span><small>29</small></a>
+<a class="level1" href="experiments.html#s5.2"><span>5.2</span><span>Constraint Handling within PPO</span><small>30</small></a>
+<a class="level1" href="experiments.html#s5.3"><span>5.3</span><span>Completion and Early Exit by Scenario</span><small>37</small></a>
+<a class="level1" href="experiments.html#s5.4"><span>5.4</span><span>Paired Comparison of PPO-M with Placement Baselines</span><small>38</small></a>
+<a class="level1" href="experiments.html#s5.5"><span>5.5</span><span>Discussion and Limitations</span><small>41</small></a></div></details></div>
+<div class="branch">
+<a class="level0" href="conclusion.html"><span>6</span><span>Conclusion and Future Work</span><small>42</small></a>
+<details><summary aria-label="Sections in chapter 6"></summary><div class="sub">
+<a class="level1" href="conclusion.html#s6.1"><span>6.1</span><span>Average Resource Utilization (AR)</span><small>42</small></a>
+<a class="level1" href="conclusion.html#s6.2"><span>6.2</span><span>Propagation Latency</span><small>42</small></a>
+<a class="level1" href="conclusion.html#s6.3"><span>6.3</span><span>Weighted-Sum Objective</span><small>42</small></a>
+<a class="level1" href="conclusion.html#s6.4"><span>6.4</span><span>Future Work</span><small>43</small></a></div></details></div>
+<a class="level0" href="references.html"><span></span><span>References</span><small>44</small></a>
+<a class="level0" href="appendices.html#A"><span>Appendix A</span><span>Experimental Configuration</span><small>47</small></a>
+<a class="level0" href="appendices.html#B"><span>Appendix B</span><span>Sensitivity Analysis of the Weighted-Sum Objective</span><small>48</small></a><a class="extra" href="resources.html">Supplementary resources ↗</a></nav></aside>
+<main>
+<div class="label">Chapter 3 &nbsp; · &nbsp; pp. 12–19</div><h1>System Model and Problem Formulation</h1>
+
+<h2 id="s3.1"><span>3.1</span> System Model and Constraints</h2><p class="lead">Each service needs exactly one edge computing unit (ECU) that meets two conditions.</p>
 
 <dl><dt>Capacity</dt><dd>The combined demand of the services on a host cannot exceed its capacity.</dd><dt>Privacy</dt><dd>Services linked by a conflict must run on separate hosts.</dd></dl>
 <figure><figcaption>Worked example &nbsp; / &nbsp; C needs 30 units and conflicts with A</figcaption>
@@ -15,10 +137,17 @@
 <div><b>Host 2 · 80 units</b><div class="track"><i style="width:50%">B · 40</i><i style="width:37.5%">C · 30</i></div>10 free after placing C</div></div>
 <small>Both hosts start with 40 units free. Only Host 2 can accept C.</small></figure>
 <p>After C goes to Host 2, a fourth service needing 20 units can fit only on Host 1. If it conflicts with A, the policy must stop.</p>
-<h2 id="latency">Manhattan distance and latency</h2>
-<p>For client region <var>u</var> at (xᵤ, yᵤ) and host <var>n</var> at (xₙ, yₙ), the model adds the horizontal and vertical distances along the grid.</p>
+
+<h2 id="s3.2"><span>3.2</span> Average Resource Utilization (AR)</h2><p>AR is the mean of load divided by capacity over active hosts. A full host and a half-full host give an AR of 75%. Idle hosts do not enter the average.</p>
+<h2 id="s3.3"><span>3.3</span> Propagation Latency</h2><span id="latency"></span><p>For client region <var>u</var> at (xᵤ, yᵤ) and host <var>n</var> at (xₙ, yₙ), the Manhattan distance is the sum of the horizontal and vertical path lengths.</p>
 <div class="equation"><span>d(u, n) = |xᵤ − xₙ| + |yᵤ − yₙ|</span><small>Eq. 3.8</small></div>
 <p>Mean distance <var>D</var> averages all services and ten equally weighted client regions. Each kilometer adds 5 μs of propagation time. Queueing and processing are excluded.</p>
-<small>Thesis §§3.1–3.3 &nbsp; · &nbsp; Illustrative example</small>
-<div class="pager"><a href="motivation.html">← Motivation</a><a href="optimization.html">Optimization →</a></div></main>
-<footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>03 / 08</span></footer></body></html>
+
+<h2 id="s3.4"><span>3.4</span> Weighted-Sum Objective</h2><p>The score combines utilization and proximity. The main experiment assigns 30% of the weight to utilization.</p><div class="equation"><span>J = 0.30 × AR + 0.70 × (1 − D / D<sub>ref</sub>)</span><small>Eq. 3.12</small></div>
+<p>Here <var>D</var> is mean distance. The maximum Manhattan distance <var>D</var><sub>ref</sub> across the 20 km × 20 km region is 40 km.</p>
+
+<h2 id="s3.5"><span>3.5</span> Integer Linear Programming</h2><p>Binary variables indicate which host runs each service. Fixing the number of active hosts makes the utilization denominator constant. The solver compares solutions across feasible host counts to obtain the reference score.</p>
+<h2 id="s3.6"><span>3.6</span> Computational Complexity</h2><p>When the number of hosts is part of the input, maximizing AR and the weighted sum are strongly NP-hard. With arbitrary conflicts, even deciding feasibility remains strongly NP-hard for three hosts.</p>
+<div class="pager"><a href="background.html">← Background and Related Work</a><a href="policy.html">Proposed Safe Reinforcement Learning Framework →</a></div>
+</main></div>
+<footer>Zhou Lingxiao · February 2027<a href="index.html#contents">Contents ↑</a></footer></body></html>
