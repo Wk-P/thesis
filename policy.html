@@ -1,23 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How the policy makes a decision | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<title>Rank the hosts, then rule out unsafe choices | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 2 38 12 20 22 2 12Z M2 20 20 30 38 20 M2 28 20 38 38 28"/></svg>Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
-<nav aria-label="Report sections"><a href="index.html"><span>01</span> Summary</a><a href="motivation.html"><span>02</span> Problem</a><a href="policy.html" aria-current="page"><span>03</span> Method</a><a href="experiments.html"><span>04</span> Results</a><a href="conclusion.html"><span>05</span> Discussion</a><a href="references.html"><span>06</span> Sources</a></nav>
-<main><div class="label">03 &nbsp; / &nbsp; 06 &emsp; Method</div>
-<h1>How the policy makes a decision</h1>
+<nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html" aria-current="page">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="label">05 &nbsp; / &nbsp; 08 &emsp; Proposed Method</div>
+<h1>Rank the hosts, then rule out unsafe choices</h1>
 
-<p class="lead">The policy learns which host to prefer. Two explicit checks determine which hosts it may choose.</p>
+<p class="lead">A graph transformer scores hosts. Proximal policy optimization (PPO) trains the policy. Action masking enforces the rules.</p>
 
-<h2>From optimization to learning</h2>
-<p>Integer programming considers a complete assignment. The learned policy builds one assignment in a single pass, starting with the largest service. Both approaches use the same objectives and constraints, so the study can compare their results on the same inputs.</p>
-<ol class="steps">
-<li><b>Represent the current network.</b> A graph transformer reads service demands, free capacity, existing assignments, conflicts and distances. Training uses proximal policy optimization (PPO).</li>
-<li><b>Exclude invalid hosts.</b> The action mask removes any host that lacks space or already runs a service that conflicts with the incoming one.</li>
-<li><b>Choose and update.</b> The policy selects the highest-scoring remaining host, records the assignment and updates free capacity before taking the next service.</li>
-<li><b>Stop if no host qualifies.</b> The policy returns EXIT with a partial assignment. It makes no retries during evaluation.</li>
-</ol>
-<h2>Why an early exit is possible</h2>
-<p>A host that can accept two different services may be the only option for the second one. Giving it to the first service can block all future choices. The mask prevents an immediate violation, but it cannot guarantee a complete assignment.</p>
-<small>Thesis §3.5 and Chapter 4 &nbsp; · &nbsp; Algorithm 4.1</small>
-<div class="pager"><a href="motivation.html">← Problem</a><a href="experiments.html">Results →</a></div></main>
-<footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>03 / 06</span></footer></body></html>
+<ol class="steps"><li><b>Encode the network.</b> The transformer reads service demands, remaining capacity, conflicts, current assignments and distances. Attention connects each service to its possible hosts.</li>
+<li><b>Learn the ranking.</b> PPO updates the policy using the selected objective. During evaluation, the largest remaining service goes first.</li>
+<li><b>Apply the mask.</b> Exclude every host that lacks space or has a conflict. Pick the highest-scoring eligible host, update its capacity and repeat. If none qualifies, return EXIT.</li></ol>
+<figure><figcaption>How the constraint checks affect violations</figcaption><div class="plots">
+<img src="plates/42-479.png" alt="Privacy violation rates for masking, unconstrained PPO, Lagrangian and repair were 0, 0.47, 0.41 and 0.40 percent.">
+<img src="plates/44-90.png" alt="Capacity violation rates were 0, 0.11, 4.37 and 0.11 percent."></div>
+<small>Thesis Fig. 5.2(a, d) · Utilization objective. M = masking, U = unconstrained, L = Lagrangian, R = repair.</small></figure>
+<p>Only masked PPO recorded zero violations of both types across all three objectives. A safe decision can still leave a later service without a host.</p>
+<div class="pager"><a href="optimization.html">← Optimization</a><a href="experiments.html">Experiments →</a></div></main>
+<footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>05 / 08</span></footer></body></html>

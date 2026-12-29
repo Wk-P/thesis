@@ -1,24 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Speed and placement quality | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<title>How often did the policy finish? | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 2 38 12 20 22 2 12Z M2 20 20 30 38 20 M2 28 20 38 38 28"/></svg>Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
-<nav aria-label="Report sections"><a href="index.html"><span>01</span> Summary</a><a href="motivation.html"><span>02</span> Problem</a><a href="policy.html"><span>03</span> Method</a><a href="experiments.html" aria-current="page"><span>04</span> Results</a><a href="conclusion.html"><span>05</span> Discussion</a><a href="references.html"><span>06</span> Sources</a></nav>
-<main><div class="label">04 &nbsp; / &nbsp; 06 &emsp; Results</div>
-<h1>Speed and placement quality</h1>
+<nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html" aria-current="page">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="label">06 &nbsp; / &nbsp; 08 &emsp; Experiments</div>
+<h1>How often did the policy finish?</h1>
 
-<p class="lead">Masked PPO took 12.5 ms per placement on average. Integer programming took 322 ms under the same timing conditions.</p>
+<p class="lead">Masked PPO completed 99.44% of weighted-sum attempts. Of the 84 early exits, 83 occurred when services outnumbered hosts.</p>
 
-<figure><figcaption>Mean decision time &nbsp; / &nbsp; Weighted sum</figcaption>
-<div class="row"><span>Masked PPO</span><div class="track"><i style="width:3.882%"></i></div><b>12.5 ms</b></div>
-<div class="row"><span>Integer program</span><div class="track"><i style="width:100%"></i></div><b>322 ms</b></div>
-<small>One CPU thread, first 200 test cases per scenario, 600 total. The policy was already loaded. Training time is excluded.</small></figure>
-<h2>Gap to the integer programming reference</h2>
-<p>For completed, feasible placements, the mean relative gap was <b>4.11%</b> for utilization, <b>1.55%</b> for propagation latency and <b>1.94%</b> for the weighted sum. Smaller gaps indicate closer agreement. Each scenario contributed equally.</p>
-<table><caption>Weighted-sum results · 5,000 attempts per scenario</caption><thead><tr><th>Hosts / services</th><th>Feasible</th><th>Exits</th><th>Mean gap</th></tr></thead><tbody>
+<p>Each scenario used 50,000 synthetic training instances and 5,000 feasible test instances. Each policy trained for 20 million steps, then made one greedy pass per test case.</p>
+<table><caption>Weighted sum · Thesis Table 5.2</caption><thead><tr><th>Hosts / services</th><th>Feasible</th><th>Exits</th><th>Mean gap</th></tr></thead><tbody>
 <tr><td>10 / 15</td><td>98.34%</td><td>83</td><td>3.09%</td></tr>
 <tr><td>10 / 10</td><td>99.98%</td><td>1</td><td>1.29%</td></tr>
 <tr><td>15 / 10</td><td>100.00%</td><td>0</td><td>1.44%</td></tr></tbody></table>
-<h2>Test design</h2><p>Each scenario used 50,000 synthetic training instances and 5,000 test instances with known feasible assignments. Each policy trained for 20 million environment steps. A time-limited integer solution could serve as the reference even when optimality was unproven.</p>
-<small>Thesis Tables 5.1–5.2, §§5.1 and 5.5, Appendix A</small>
-<div class="pager"><a href="policy.html">← Method</a><a href="conclusion.html">Discussion →</a></div></main>
-<footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>04 / 06</span></footer></body></html>
+<h2>Placement quality</h2><p>On feasible completions, the mean gaps to the ILP reference were <b>4.11%</b> for utilization, <b>1.55%</b> for latency and <b>1.94%</b> for the weighted sum. Each scenario counted equally.</p>
+<figure class="paired"><img src="plates/48-338.png" alt="Figure 5.3(c). On shared completions, masked PPO had a smaller weighted-sum gap than three of four baselines."><div><figcaption>Smaller gaps are better</figcaption><p>Each pair uses only cases both methods completed. TSP-D narrowly beat masked PPO on this measure, 1.86% versus 1.95%, but finished fewer attempts overall, 97.29% versus 99.44%.</p></div></figure>
+<h2>Decision time</h2><div class="row"><span>Masked PPO</span><div class="track"><i style="width:3.882%"></i></div><b>12.5 ms</b></div>
+<div class="row"><span>ILP reference</span><div class="track"><i style="width:100%"></i></div><b>322 ms</b></div>
+<small>Thesis §5.5 · Weighted sum, one CPU thread, first 200 cases per scenario. Training and model loading are excluded. The study used small static instances and one training seed.</small>
+<div class="pager"><a href="policy.html">← Proposed Method</a><a href="resources.html">Resources →</a></div></main>
+<footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>06 / 08</span></footer></body></html>

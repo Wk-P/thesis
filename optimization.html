@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three ways to judge a placement | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 2 38 12 20 22 2 12Z M2 20 20 30 38 20 M2 28 20 38 38 28"/></svg>Pusan National University</a><span>Master’s research report &nbsp; / &nbsp; February 2027</span></header>
+<nav aria-label="Report sections"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System Model</a><a href="optimization.html" aria-current="page">Optimization</a><a href="policy.html">Proposed Method</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="label">04 &nbsp; / &nbsp; 08 &emsp; Optimization</div>
+<h1>Three ways to judge a placement</h1>
+
+<p class="lead">Integer linear programming (ILP) provides a reference for each objective. A binary variable records whether a service runs on a given host.</p>
+
+<dl><dt>Utilization</dt><dd>Maximize average resource utilization (AR) across active hosts. Fixing the number of active hosts makes this a linear subproblem.</dd><dt>Latency</dt><dd>Minimize the mean one-way propagation time across ten client regions.</dd><dt>Weighted sum</dt><dd>Combine utilization and proximity. Calibration selected a weight of 0.30 for utilization and 0.70 for proximity.</dd></dl>
+<figure><figcaption>What changes when utilization gets more weight?</figcaption><div class="plots">
+<img src="plates/60-90.png" alt="Figure B.1(h). Average utilization rises as the weight on utilization increases.">
+<img src="plates/60-338.png" alt="Figure B.1(i). Mean propagation latency increases as well."></div>
+<small>Thesis Appendix B · 15 hosts and 10 services. Blue diamonds show masked PPO.</small></figure>
+<p>Raising the utilization weight from 0.05 to 0.70 increased masked PPO’s average utilization from <b>72.49% to 87.45%</b>. The same change raised mean latency from <b>53.83 to 62.21 μs</b>.</p>
+<div class="pager"><a href="model.html">← System Model</a><a href="policy.html">Proposed Method →</a></div></main>
+<footer>Zhou Lingxiao &nbsp; · &nbsp; Pusan National University <span>04 / 08</span></footer></body></html>
