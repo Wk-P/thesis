@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why placement matters | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html"><b>◈</b> Zhou Lingxiao</a><span>Pusan National University</span></header>
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="motivation.html" aria-current="page">Motivation</a><a href="model.html">System model</a><a href="optimization.html">Optimization</a><a href="policy.html">Policy</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="eyebrow">02 / 08 &nbsp; · &nbsp; Motivation</div><h1>Why placement matters</h1><p class="lead">Two services fit on the same machine. Should they share it?</p>
+
+<p>Moving computation closer to clients shortens network paths. An edge site has limited capacity, so sharing a host can help use that capacity efficiently. But co-location may expose information through shared resources. The thesis models this risk as pairs of services that must run on different hosts.</p>
+<h2>One decision changes the next</h2>
+<figure><div class="pair"><div><b>Host A · 100 units</b><div class="bar"><i style="width:60%">Service 1 · 60</i></div>40 units free</div><div><b>Host B · 80 units</b><div class="bar"><i style="width:50%">Service 2 · 40</i></div>40 units free</div></div><figcaption>Illustrative example · Service 3 needs 30 units and conflicts with Service 1.</figcaption></figure>
+<p>Both hosts have room for Service 3. The conflict rules out A, even if A sits closer to clients. Choosing B leaves just 10 units there. A later request that needs more than 10 units and conflicts with Service 1 would have nowhere to go.</p>
+<h2>Research questions</h2><ol><li>How close can a single sequence of decisions come to a global integer programming solution?</li><li>Can a learned policy respect both constraints at each step?</li><li>How often does a locally safe choice leave the policy unable to finish?</li></ol>
+<p>These questions connect service placement [1], packing with conflicts [5] and constrained decision processes [6]. <a href="references.html">Read the references</a>.</p>
+<div class="pager"><a href="index.html">← Overview</a><a href="model.html">System model →</a></div></main>
+<footer><div>조우 링샤오 · Zhou Lingxiao<br>Department of Information Convergence Engineering<br>The Graduate School, Pusan National University</div><div>CIS Lab · Advisor Kim Taewoon<br><a href="mailto:zlx202488581@pusan.ac.kr">zlx202488581@pusan.ac.kr</a></div></footer></body></html>

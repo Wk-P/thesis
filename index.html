@@ -1,35 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html"><b>◈</b> Zhou Lingxiao</a><span>Pusan National University</span></header>
+<nav aria-label="Chapters"><a href="index.html" aria-current="page">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System model</a><a href="optimization.html">Optimization</a><a href="policy.html">Policy</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="eyebrow">01 / 08 &nbsp; · &nbsp; Overview</div><h1>Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement</h1><p class="lead">Master of Science thesis · February 2027 &nbsp; / &nbsp; Approved December 21, 2026</p>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement | Zhou Lingxiao</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-    <main>
-        <article>
-            <h1 class="paper-title">Optimization-Guided Safe Reinforcement Learning for Privacy-Preserving Edge Service Placement</h1>
-            <paper-abstract>
+<section class="stats"><div><strong>99.44%</strong>Feasible completion</div><div><strong>1.94%</strong>Mean relative gap</div><div><strong>12.5 ms</strong>Mean decision time</div></section>
+<small>Masked PPO · Weighted sum · 15,000 attempts. Timing used a 600-instance subset. <a href="experiments.html">See evaluation conditions →</a></small>
+<h2>Abstract</h2>
                 <p>Edge computing runs application services close to end users, shortening access paths. Edge nodes have limited capacity, however, and placing services on the same node can expose them to information leakage. Edge service placement must therefore balance resource use and access latency while protecting service privacy.</p>
                 <p>This thesis studies three objectives under two hard constraints: each edge computing unit (ECU) must stay within its capacity, and service pairs with privacy conflicts must be placed on separate ECUs. The objectives are to maximize the average resource utilization (AR) of active ECUs, minimize the mean one-way propagation latency, and maximize a weighted sum of utilization and proximity. Integer programming provides reference solutions, and the AR and weighted-sum problems are strongly NP-hard when the ECU count is part of the input.</p>
                 <p>To reduce placement time, we model sequential placement as a Markov decision process and train a graph transformer policy using proximal policy optimization (PPO). An action mask blocks placements that would violate either constraint while preserving every feasible complete placement under a fixed service order.</p>
                 <p>Across three synthetic scenarios with 5,000 test instances each, masked PPO achieved mean relative gaps to the integer programming references of 4.11%, 1.55%, and 1.94% for AR, latency, and the weighted sum on feasible completions. In the weighted-sum task, 99.44% of 15,000 attempts completed without a violation, and the remaining 84 ended early. The mean placement time was 12.5 ms for masked PPO and 322 ms for integer programming in the timing experiment. The results show that masked PPO can quickly produce placements close to the integer programming references while respecting both constraints, although early exits require a fallback.</p>
-            </paper-abstract>
-            <paper-keywords>Edge service placement, privacy conflicts, safe reinforcement learning, action masking, proximal policy optimization, graph transformer, integer programming.</paper-keywords>
-        </article>
-    </main>
-    <footer>
-        <name>조우 링샤오 / Zhou Lingxiao</name>
-        <span>Master of Science thesis · <time datetime="2027-02">February 2027</time></span>
-        <span>Approved by the committee on <time datetime="2026-12-21">December 21, 2026</time></span>
-        <span><span lang="ko">정보융합공학과</span> / Department of Information Convergence Engineering</span>
-        <span><span lang="ko">부산대학교 대학원</span> / The Graduate School, Pusan National University</span>
-        <span>CIS Lab · Advisor Kim Taewoon</span>
-        <a href="mailto:zlx202488581@pusan.ac.kr">zlx202488581@pusan.ac.kr</a>
-    </footer>
-</body>
 
-</html>
+<h2>Keywords</h2><p>Edge service placement, privacy conflicts, safe reinforcement learning, action masking, proximal policy optimization, graph transformer, integer programming.</p>
+<a class="button" href="policy.html#demo">Try the placement demo →</a>
+<div class="pager"><a href="references.html">← References</a><a href="motivation.html">Motivation →</a></div></main>
+<footer><div>조우 링샤오 · Zhou Lingxiao<br>Department of Information Convergence Engineering<br>The Graduate School, Pusan National University</div><div>CIS Lab · Advisor Kim Taewoon<br><a href="mailto:zlx202488581@pusan.ac.kr">zlx202488581@pusan.ac.kr</a></div></footer></body></html>

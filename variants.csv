@@ -1,0 +1,13 @@
+objective,variant,mean_gap_pct,feasible_pct,privacy_violation_pct,capacity_violation_pct
+AR,M,4.11,99.6,0.00,0.00
+AR,U,4.62,99.5,0.47,0.11
+AR,L,7.51,95.4,0.41,4.37
+AR,R,4.52,99.6,0.40,0.11
+Latency,M,1.55,99.4,0.00,0.00
+Latency,U,1.42,99.4,0.52,0.19
+Latency,L,2.10,99.4,0.18,0.51
+Latency,R,1.68,99.3,0.65,0.18
+Weighted sum,M,1.94,99.4,0.00,0.00
+Weighted sum,U,2.24,99.4,0.45,0.28
+Weighted sum,L,2.89,98.9,0.65,0.55
+Weighted sum,R,2.38,99.5,0.47,0.15

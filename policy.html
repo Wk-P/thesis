@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the policy chooses a host | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html"><b>◈</b> Zhou Lingxiao</a><span>Pusan National University</span></header>
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System model</a><a href="optimization.html">Optimization</a><a href="policy.html" aria-current="page">Policy</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="eyebrow">05 / 08 &nbsp; · &nbsp; Policy</div><h1>How the policy chooses a host</h1><p class="lead">A graph transformer ranks hosts. An action mask removes choices that break either hard constraint.</p>
+
+<h2>From graph to decision</h2><p>The encoder reads a global token, one token per ECU and one per service. Attention uses relationships between tokens to represent conflicts, current assignments, capacity fit and distance. Three encoder blocks use four attention heads each and a width of 128.</p>
+<p>Proximal policy optimization (PPO) trains an actor to score hosts and a critic to estimate return. During evaluation, services arrive in descending demand order. The policy picks the highest-scoring eligible host and updates its remaining space. It never revisits a decision.</p>
+<section id="demo" aria-label="Action mask demonstration"><div class="eyebrow">Algorithm 4.1 &nbsp; / &nbsp; Worked example</div>
+<h2 id="step"></h2><div id="hosts" class="pair"></div><p aria-live="polite" id="reason"></p>
+<div class="controls"><button id="back">← Back</button><button id="next">Next step →</button></div>
+<small>Illustrative scores · Services 1 and 3 must stay apart.</small></section>
+<script src="demo.js"></script>
+<h2>Why a safe step can still lead to EXIT</h2>
+<p>With a fixed service order, each complete feasible assignment survives the mask along its own sequence of choices. A greedy policy can still choose a different sequence that runs out of eligible hosts. In that case EXIT leaves an incomplete placement. A deployment would need a fallback such as re-optimization.</p>
+<p><a href="resources.html">Watch the video and inspect the code →</a></p>
+<div class="pager"><a href="optimization.html">← Optimization</a><a href="experiments.html">Experiments →</a></div></main>
+<footer><div>조우 링샤오 · Zhou Lingxiao<br>Department of Information Convergence Engineering<br>The Graduate School, Pusan National University</div><div>CIS Lab · Advisor Kim Taewoon<br><a href="mailto:zlx202488581@pusan.ac.kr">zlx202488581@pusan.ac.kr</a></div></footer></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experimental results | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html"><b>◈</b> Zhou Lingxiao</a><span>Pusan National University</span></header>
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html">System model</a><a href="optimization.html">Optimization</a><a href="policy.html">Policy</a><a href="experiments.html" aria-current="page">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="eyebrow">06 / 08 &nbsp; · &nbsp; Experiments</div><h1>Experimental results</h1><p class="lead">Masked PPO completed 14,916 of 15,000 weighted-sum attempts without a violation. The remaining 84 ended early.</p>
+
+<h2>Decision time</h2><figure><div class="row"><span>Masked PPO</span><div class="bar"><i style="width:3.881987577639751%"></i></div><b>12.5 ms</b></div><div class="row"><span>Integer program</span><div class="bar"><i style="width:100%"></i></div><b>322 ms</b></div><figcaption>Section 5.5 · Mean time for the weighted sum on one CPU thread. The first 200 instances from each scenario were timed with the policy already loaded. Training time is excluded.</figcaption></figure>
+<h2>Relative gap by objective</h2><figure><div class="row"><span>Utilization</span><div class="bar"><i style="width:82.2%"></i></div><b>4.11%</b></div><div class="row"><span>Latency</span><div class="bar"><i style="width:31%"></i></div><b>1.55%</b></div><div class="row"><span>Weighted sum</span><div class="bar"><i style="width:38.8%"></i></div><b>1.94%</b></div><figcaption>Table 5.1 · Scale from 0 to 5%. Smaller gaps mean closer agreement with the integer programming reference. Each scenario contributes equally, using feasible completions only.</figcaption></figure>
+<h2>Where did the policy stop?</h2>
+<table><caption>Table 5.2 · Weighted sum, w = 0.30 · 5,000 attempts per row</caption><thead><tr><th>Scenario</th><th>ECUs / services</th><th>Feasible</th><th>Exits</th><th>Gap</th></tr></thead><tbody>
+<tr><th>LT</th><td>10 / 15</td><td>98.34%</td><td>83</td><td>3.09%</td></tr>
+<tr><th>EQ</th><td>10 / 10</td><td>99.98%</td><td>1</td><td>1.29%</td></tr>
+<tr><th>GT</th><td>15 / 10</td><td>100.00%</td><td>0</td><td>1.44%</td></tr></tbody></table>
+<p>Every test case had a feasible integer solution. Most early exits occurred when 15 services shared 10 hosts. The experiment does not isolate host count from demand and conflict patterns.</p>
+<h2>How the variants compare</h2><p>Only masking (M) recorded zero privacy and capacity violations across all three objectives. The unconstrained (U), Lagrangian (L) and repair (R) variants each recorded violations. On latency, U had a smaller gap than M (1.42% versus 1.55%) but violated privacy constraints in 0.52% of attempts.</p>
+<a href="variants.csv" download>Download the four-way comparison (CSV) ↓</a>
+<h2>Experimental design and limits</h2><p>Each scenario used 50,000 synthetic training instances and 5,000 test instances. Each of the 36 main runs used 20 million environment transitions. Capacities ranged from 50 to 195 and service demands from 10 to 95, both in steps of five. The generator screened instances for feasibility.</p><p>The study used small static workloads and one training seed per configuration. The results leave performance on changing workloads and variability across training seeds open.</p>
+<div class="pager"><a href="policy.html">← Policy</a><a href="resources.html">Resources →</a></div></main>
+<footer><div>조우 링샤오 · Zhou Lingxiao<br>Department of Information Convergence Engineering<br>The Graduate School, Pusan National University</div><div>CIS Lab · Advisor Kim Taewoon<br><a href="mailto:zlx202488581@pusan.ac.kr">zlx202488581@pusan.ac.kr</a></div></footer></body></html>

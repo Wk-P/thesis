@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services, hosts and conflicts | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="index.html"><b>◈</b> Zhou Lingxiao</a><span>Pusan National University</span></header>
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="motivation.html">Motivation</a><a href="model.html" aria-current="page">System model</a><a href="optimization.html">Optimization</a><a href="policy.html">Policy</a><a href="experiments.html">Experiments</a><a href="resources.html">Resources</a><a href="references.html">References</a></nav>
+<main><div class="eyebrow">03 / 08 &nbsp; · &nbsp; System model</div><h1>Services, hosts and conflicts</h1><p class="lead">A placement assigns each service to exactly one edge computing unit (ECU).</p>
+
+<h2>Inputs</h2><p>Each of M services has a fixed demand. Each of N ECUs has a capacity and a location. An edge in the service conflict graph connects two services that cannot share an ECU. This model addresses co-location risk only.</p>
+<figure><div class="pair"><div><b>Service conflicts</b><div class="nodes">① ┄ ② ┄ ③</div>Pairs 1–2 and 2–3 conflict.</div><div><b>A feasible assignment</b><div class="nodes">A [ ① ③ ] &nbsp; B [ ② ]</div>Services 1 and 3 can share A.</div></div><figcaption>Example with sufficient capacity on both hosts. A conflict does not extend through a third service.</figcaption></figure>
+<h2>Feasibility checks</h2><p>Let x<sub>mn</sub> equal 1 when service m runs on host n and 0 otherwise. Demand is d<sub>m</sub> and capacity is C<sub>n</sub>.</p>
+<dl><dt>Assignment</dt><dd>Σₙ x<sub>mn</sub> = 1 for every service m.</dd><dt>Capacity</dt><dd>Σₘ d<sub>m</sub> x<sub>mn</sub> ≤ C<sub>n</sub> for every host n.</dd><dt>Separation</dt><dd>x<sub>in</sub> + x<sub>jn</sub> ≤ 1 for every conflicting pair (i, j) on each host n.</dd></dl>
+<h2>Client locations</h2><p>Ten client regions and the ECUs lie in a 20 km × 20 km square. Every region carries equal weight for every service. This gives all services a common distance ranking of hosts, while demands and conflicts change which hosts they can use.</p>
+<div class="pager"><a href="motivation.html">← Motivation</a><a href="optimization.html">Optimization →</a></div></main>
+<footer><div>조우 링샤오 · Zhou Lingxiao<br>Department of Information Convergence Engineering<br>The Graduate School, Pusan National University</div><div>CIS Lab · Advisor Kim Taewoon<br><a href="mailto:zlx202488581@pusan.ac.kr">zlx202488581@pusan.ac.kr</a></div></footer></body></html>
