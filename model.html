@@ -1,16 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>System Model and Placement Objectives | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
+<title>System Model and Problem Formulation | Zhou Lingxiao</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a href="index.html">Zhou Lingxiao</a><nav aria-label="Report navigation"><a href="index.html#contents">Contents</a><a href="references.html">References</a><a href="appendices.html">Appendices</a><a href="resources.html">Resources</a></nav></header>
-<main><span id="s3.1"></span><span id="s3.2"></span><span id="s3.3"></span><span id="s3.4"></span><span id="s3.6"></span><section id="model"><div class="label">03 &nbsp; / &nbsp; Model</div><h1>System Model and Placement Objectives</h1><p>Every service needs one edge computing unit (ECU). A host qualifies only if it has enough capacity and none of its current services conflicts with the new one.</p><figure><figcaption>Worked example &nbsp; / &nbsp; C needs 30 units and conflicts with A</figcaption>
-<div class="hosts"><div><b>Host 1 · 100 units</b><div class="track"><i style="width:60%">A · 60</i></div>40 free · A blocks C</div>
-<div><b>Host 2 · 80 units</b><div class="track"><i style="width:50%">B · 40</i><i style="width:37.5%">C · 30</i></div>10 free after placing C</div></div>
-<small>Both hosts start with 40 units free. Only Host 2 can accept C.</small></figure>
-<h3>Placement objectives</h3>
-<dl><dt>Utilization</dt><dd>Average the fraction of capacity used on each active host. Idle hosts are excluded.</dd>
-<dt id="latency">Latency</dt><dd>Average the Manhattan distance across services and ten equally weighted client regions. Each kilometer adds 5 μs of propagation time.</dd>
-<dt>Weighted score</dt><dd>Give utilization 30% of the score and proximity 70%. Proximity falls from 1 to 0 as the mean path grows from 0 to 40 km, the maximum in a 20 × 20 km area.</dd></dl>
-<p id="s3.5">Integer linear programming (ILP) supplies a reference score for each objective. The policy makes the same assignment decisions one service at a time.</p>
-<details><summary>Distance and weighted-score equations</summary>
-<p>For client u and host n, add the absolute differences in their coordinates. In the score, AR denotes average resource utilization and D denotes mean distance.</p><div class="equation"><span>d(u, n) = |xᵤ − xₙ| + |yᵤ − yₙ|</span><small>Eq. 3.8</small></div><div class="equation"><span>J = 0.30 × AR + 0.70 × (1 − D / D<sub>ref</sub>)</span><small>Eq. 3.12</small></div><p>D<sub>ref</sub> = 40 km. The solver fixes the active host count to make the utilization denominator constant, then compares solutions across feasible counts.</p></details><small class="source">Thesis chapter 3 · pp. 12–19</small></section><div class="more"><a href="index.html#model">Read in the full report →</a><a href="policy.html">Next · Method →</a></div></main>
+<main><span id="s3.1"></span><section id="model"><div class="label">03 &nbsp; / &nbsp; Model</div><h1>System Model and Problem Formulation</h1><p>Each service must run on exactly one edge computing unit (ECU). The total demand on an ECU cannot exceed its capacity, and services with a privacy conflict must run on separate ECUs.</p>
+<h3>Three objectives under the same constraints</h3>
+<dl class="objectives">
+<dt id="s3.2">Utilization<small>§3.2 · p. 13</small></dt><dd>Maximize average resource utilization (AR) across active ECUs. Two active hosts at 90% and 50% utilization give an AR of 70%. Idle hosts do not count.</dd>
+<dt id="s3.3"><span id="latency">Propagation latency</span><small>§3.3 · p. 14</small></dt><dd>Minimize the mean Manhattan path length across services and ten equally weighted client regions. At 200,000 km/s, each kilometer adds 5 μs of one-way delay.</dd>
+<dt id="s3.4">Weighted sum<small>§3.4 · p. 16</small></dt><dd>Balance utilization against proximity. Calibration on 500 instances per scenario selected 30% for utilization and 70% for proximity.</dd>
+</dl>
+<h3 id="s3.5">Integer programming reference</h3>
+<p>Binary variables record which ECU hosts each service. Fixing the number of active ECUs makes the utilization denominator constant. The solver compares feasible host counts to obtain a reference score.</p>
+<p id="s3.6">When the number of hosts is part of the input, maximizing AR or the weighted sum is strongly NP-hard. This motivates a policy that builds a placement in a single pass.</p>
+<details><summary>Distance, latency and weighted score</summary>
+<p>Client region <var>u</var> is at <var>p</var><sub>u</sub> and host <var>n</var> is at <var>q</var><sub>n</sub>. The path follows the coordinate axes.</p>
+<div class="equation"><span>d(u, n) = |p<sub>u,1</sub> − q<sub>n,1</sub>| + |p<sub>u,2</sub> − q<sub>n,2</sub>|</span><small>Eq. 3.8</small></div>
+<div class="equation"><span>L = D / v</span><small>Eq. 3.11</small></div>
+<div class="equation"><span>J = w AR + (1 − w)(1 − D / D<sub>ref</sub>)</span><small>Eq. 3.12</small></div>
+<p>D is the mean path length and v is propagation speed. In the 20 km × 20 km study area, the maximum Manhattan distance is D<sub>ref</sub> = 40 km. The main comparison uses w = 0.30.</p></details><small class="source">Thesis chapter 3 · pp. 12–19</small></section><div class="more"><a href="index.html#model">Read in the full report →</a><a href="policy.html">Next · Method →</a></div></main>
 <footer>Pusan National University · February 2027<a href="index.html#contents">Report contents ↑</a></footer></body></html>
