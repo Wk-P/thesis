@@ -232,3 +232,43 @@ footer{border-bottom:none}
  .equation{margin:4px 0;padding:3px 8px}
  .equation>.katex{font-size:11pt}
 }
+
+/* Keep thesis section numbers visible in headings and in the contents. */
+main section :is(h2,h3)[id^="s"] { scroll-margin-top: 24px }
+main section :is(h2,h3)[id^="s"] > span { color: var(--accent); font-size: .82em }
+main section :is(h2,h3)[id^="s"]:target { background: var(--soft) }
+.toc-sections { margin: 0 0 6px 32px; border: 0 }
+.toc-sections summary { padding: 0 0 4px; font-size: 13px }
+.toc-sections ul { list-style: none; padding: 0; margin: 0 }
+.toc-sections li { padding: 0 }
+#contents .toc-sections a { grid-template-columns: 32px 1fr 48px; font-size: 13px; padding: 5px 0 }
+:is(#results,#model) h3 { margin-top: 20px }
+#results table { font-size: 14px }
+
+@media print {
+  main section :is(h2,h3)[id^="s"] { font-size: 11pt; margin: 7px 0 3px }
+  main section :is(h2,h3)[id^="s"] ~ p { margin-block: 4px }
+  #results .paired { margin: 7px 0; padding: 7px; grid-template-columns: 1fr 1fr }
+  #results .paired img { max-height: 120px }
+  #results td, #results th { padding-block: 3px }
+}
+@media print {
+  #method .steps { margin-block: 6px }
+  #method .steps li { padding-block: 4px }
+  #method .prefix { padding: 7px 10px }
+  #method .paircase > div { padding-block: 3px }
+  #method .allocation { margin-block: 4px }
+  #results .row { padding-block: 2px }
+  #results table { margin-block: 5px }
+  #results .source { margin-top: 8px }
+  #method .source { margin-top: 8px }
+}
+@media print {
+  #method p, #results p, #method .steps, #results table { font-size: 10pt; line-height: 1.35 }
+  #method .steps b, #results .row b { font-size: 10pt }
+  #method .steps li { padding-block: 3px; padding-left: 28px }
+  #method .steps li::before { top: 4px; width: 20px; height: 20px; line-height: 20px; font-size: 9pt }
+  #method .prefix small, #results small { font-size: 9pt; line-height: 1.3 }
+  #results .paired img { max-height: 96px }
+  #results .row .track { margin-block: 0 }
+}
